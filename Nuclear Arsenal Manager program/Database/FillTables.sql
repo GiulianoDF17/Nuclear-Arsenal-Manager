@@ -23,16 +23,16 @@ GO
 
 SET IDENTITY_INSERT STAFF ON;
 
-INSERT INTO STAFF (StaffID, UserID, PasswordHash, FullName, Clearance, SecurityQuestion, SiteID) VALUES
-(1, 'ADM-001', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Admin123!'), 2), 'Elena Rossi', 'Administrator', 'Moreau', NULL),
-(2, 'DIR-001', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Director123!'), 2), 'Marcus Hale', 'Site Director', 'Hale', 1),
-(3, 'DIR-002', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Director123!'), 2), 'Priya Natarajan', 'Site Director', 'Natarajan', 2),
-(4, 'DIR-003', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Director123!'), 2), 'Daniel Okafor', 'Site Director', 'Okafor', 3),
-(5, 'STF-001', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Sarah Lindqvist', 'Regular', 'Lindqvist', 1),
-(6, 'STF-002', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Tom Becker', 'Regular', 'Becker', 1),
-(7, 'STF-003', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Amira Haddad', 'Regular', 'Haddad', 2),
-(8, 'STF-004', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Lucas Fortin', 'Regular', 'Fortin', 3),
-(9, 'STF-005', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Chloe Martin', 'Regular', 'Martin', 4);
+INSERT INTO STAFF (StaffID, UserID, PasswordHash, FullName, Clearance, SecurityQuestion, SecurityAnswerHash, SiteID) VALUES
+(1, 'ADM-001', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Admin123!'), 2), 'Elena Rossi', 'Administrator', 'What city were you born in?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Milan'), 2), NULL),
+(2, 'DIR-001', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Director123!'), 2), 'Marcus Hale', 'Site Director', 'What was the name of your first pet?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Shadow'), 2), 1),
+(3, 'DIR-002', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Director123!'), 2), 'Priya Natarajan', 'Site Director', 'What is your favorite book?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Dune'), 2), 2),
+(4, 'DIR-003', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Director123!'), 2), 'Daniel Okafor', 'Site Director', 'What was your childhood nickname?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Danny'), 2), 3),
+(5, 'STF-001', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Sarah Lindqvist', 'Regular', 'What is your favorite color?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Blue'), 2), 1),
+(6, 'STF-002', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Tom Becker', 'Regular', 'What was the model of your first car?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Civic'), 2), 1),
+(7, 'STF-003', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Amira Haddad', 'Regular', 'What is your favorite food?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Falafel'), 2), 2),
+(8, 'STF-004', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Lucas Fortin', 'Regular', 'What is the name of your hometown?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Quebec'), 2), 3),
+(9, 'STF-005', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Staff123!'), 2), 'Chloe Martin', 'Regular', 'What was the name of your elementary school?', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Maplewood'), 2), 4);
 
 SET IDENTITY_INSERT STAFF OFF;
 GO

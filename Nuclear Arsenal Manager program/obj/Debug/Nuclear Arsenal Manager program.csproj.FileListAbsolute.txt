@@ -8,3 +8,4 @@ D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Ma
 D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear Arsenal Manager program.exe
 D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear Arsenal Manager program.pdb
 D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.LogIn.resources
+D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.Dashboard.resources
