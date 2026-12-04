@@ -24,7 +24,7 @@ CREATE TABLE STAFF
     FullName VARCHAR(100) NOT NULL,
     Clearance VARCHAR(20) NOT NULL,
     SecurityQuestion VARCHAR(50) NOT NULL,
-    SecurityAnswer VARCHAR(50) NOT NULL,
+    SecurityAnswerHash VARCHAR(255) NOT NULL,
     SiteID INT,
 
     CONSTRAINT FK_Staff_Site
