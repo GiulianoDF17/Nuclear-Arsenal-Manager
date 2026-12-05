@@ -50,7 +50,7 @@
             this.titleLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.titleLabel.Location = new System.Drawing.Point(13, 9);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(419, 66);
+            this.titleLabel.Size = new System.Drawing.Size(419, 100);
             this.titleLabel.TabIndex = 0;
             this.titleLabel.Text = "STRATEGIC ARMS READINESS MANAGEMENT SYSTEM";
             this.titleLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -59,21 +59,20 @@
             // 
             this.idTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.idTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.idTextBox.Location = new System.Drawing.Point(173, 129);
+            this.idTextBox.Location = new System.Drawing.Point(173, 148);
             this.idTextBox.Name = "idTextBox";
-            this.idTextBox.PasswordChar = '#';
             this.idTextBox.Size = new System.Drawing.Size(190, 22);
             this.idTextBox.TabIndex = 1;
-            this.idTextBox.UseSystemPasswordChar = true;
             // 
             // passwordTextBox
             // 
             this.passwordTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.passwordTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.passwordTextBox.Location = new System.Drawing.Point(173, 161);
+            this.passwordTextBox.Location = new System.Drawing.Point(173, 180);
             this.passwordTextBox.Name = "passwordTextBox";
             this.passwordTextBox.Size = new System.Drawing.Size(190, 22);
             this.passwordTextBox.TabIndex = 2;
+            this.passwordTextBox.UseSystemPasswordChar = true;
             // 
             // positionComboBox
             // 
@@ -84,27 +83,27 @@
             "REGULAR",
             "SITE DIRECTOR",
             "ADMINISTRATOR"});
-            this.positionComboBox.Location = new System.Drawing.Point(173, 193);
+            this.positionComboBox.Location = new System.Drawing.Point(173, 212);
             this.positionComboBox.Name = "positionComboBox";
             this.positionComboBox.Size = new System.Drawing.Size(190, 24);
             this.positionComboBox.TabIndex = 4;
             // 
             // securityQuestionLabel
             // 
-            this.securityQuestionLabel.AutoSize = true;
             this.securityQuestionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.securityQuestionLabel.Location = new System.Drawing.Point(91, 306);
+            this.securityQuestionLabel.Location = new System.Drawing.Point(91, 294);
             this.securityQuestionLabel.Name = "securityQuestionLabel";
             this.securityQuestionLabel.Size = new System.Drawing.Size(262, 16);
             this.securityQuestionLabel.TabIndex = 5;
             this.securityQuestionLabel.Text = "INSERT CUSTOM SECURITY QUESTION";
+            this.securityQuestionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.securityQuestionLabel.Visible = false;
             // 
             // logInButton
             // 
             this.logInButton.AutoSize = true;
             this.logInButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.logInButton.Location = new System.Drawing.Point(185, 361);
+            this.logInButton.Location = new System.Drawing.Point(185, 349);
             this.logInButton.Name = "logInButton";
             this.logInButton.Size = new System.Drawing.Size(75, 30);
             this.logInButton.TabIndex = 6;
@@ -128,7 +127,7 @@
             // 
             this.securityQuestionTexBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.securityQuestionTexBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.securityQuestionTexBox.Location = new System.Drawing.Point(128, 333);
+            this.securityQuestionTexBox.Location = new System.Drawing.Point(128, 321);
             this.securityQuestionTexBox.Name = "securityQuestionTexBox";
             this.securityQuestionTexBox.Size = new System.Drawing.Size(189, 22);
             this.securityQuestionTexBox.TabIndex = 8;
@@ -138,7 +137,7 @@
             // 
             this.idLabel.AutoSize = true;
             this.idLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.idLabel.Location = new System.Drawing.Point(81, 131);
+            this.idLabel.Location = new System.Drawing.Point(81, 150);
             this.idLabel.Name = "idLabel";
             this.idLabel.Size = new System.Drawing.Size(20, 16);
             this.idLabel.TabIndex = 9;
@@ -148,7 +147,7 @@
             // 
             this.passwordLabel.AutoSize = true;
             this.passwordLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.passwordLabel.Location = new System.Drawing.Point(81, 163);
+            this.passwordLabel.Location = new System.Drawing.Point(81, 182);
             this.passwordLabel.Name = "passwordLabel";
             this.passwordLabel.Size = new System.Drawing.Size(86, 16);
             this.passwordLabel.TabIndex = 10;
@@ -158,7 +157,7 @@
             // 
             this.positionLabel.AutoSize = true;
             this.positionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.positionLabel.Location = new System.Drawing.Point(81, 196);
+            this.positionLabel.Location = new System.Drawing.Point(81, 215);
             this.positionLabel.Name = "positionLabel";
             this.positionLabel.Size = new System.Drawing.Size(70, 16);
             this.positionLabel.TabIndex = 11;
@@ -168,7 +167,7 @@
             // 
             this.logInLabel.AutoSize = true;
             this.logInLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.logInLabel.Location = new System.Drawing.Point(181, 75);
+            this.logInLabel.Location = new System.Drawing.Point(179, 109);
             this.logInLabel.Name = "logInLabel";
             this.logInLabel.Size = new System.Drawing.Size(82, 25);
             this.logInLabel.TabIndex = 12;
@@ -178,7 +177,7 @@
             // 
             this.verifyButton.AutoSize = true;
             this.verifyButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.verifyButton.Location = new System.Drawing.Point(183, 227);
+            this.verifyButton.Location = new System.Drawing.Point(183, 246);
             this.verifyButton.Name = "verifyButton";
             this.verifyButton.Size = new System.Drawing.Size(79, 30);
             this.verifyButton.TabIndex = 13;
@@ -190,7 +189,7 @@
             // 
             this.wrongInfoLabel.AutoSize = true;
             this.wrongInfoLabel.ForeColor = System.Drawing.Color.Red;
-            this.wrongInfoLabel.Location = new System.Drawing.Point(158, 269);
+            this.wrongInfoLabel.Location = new System.Drawing.Point(158, 288);
             this.wrongInfoLabel.Name = "wrongInfoLabel";
             this.wrongInfoLabel.Size = new System.Drawing.Size(128, 13);
             this.wrongInfoLabel.TabIndex = 14;
@@ -201,7 +200,7 @@
             // 
             this.wrongAnswerLabel.AutoSize = true;
             this.wrongAnswerLabel.ForeColor = System.Drawing.Color.Red;
-            this.wrongAnswerLabel.Location = new System.Drawing.Point(172, 404);
+            this.wrongAnswerLabel.Location = new System.Drawing.Point(172, 392);
             this.wrongAnswerLabel.Name = "wrongAnswerLabel";
             this.wrongAnswerLabel.Size = new System.Drawing.Size(101, 13);
             this.wrongAnswerLabel.TabIndex = 15;
