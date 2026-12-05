@@ -12,14 +12,18 @@ namespace Nuclear_Arsenal_Manager_program
 {
     public partial class Dashboard : Form
     {
-        public Dashboard()
+        // Reference of the PersonnelRecord
+        public PersonnelRecord NewRecord { get; set; }
+
+        public Dashboard(PersonnelRecord newRecord)
         {
             InitializeComponent();
+            NewRecord = newRecord;
         }
 
         private void profileButton_Click(object sender, EventArgs e)
         {
-            Profile profile = new Profile();
+            Profile profile = new Profile(NewRecord);
             profile.Show();
         }
 

@@ -14,6 +14,8 @@ namespace Nuclear_Arsenal_Manager_program
         [STAThread]
         static void Main()
         {
+            PersonnelRecord personnelRecord = new PersonnelRecord();
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
@@ -21,7 +23,7 @@ namespace Nuclear_Arsenal_Manager_program
 
             while (keepRunning)
             {
-                using (LogIn logIn = new LogIn())
+                using (LogIn logIn = new LogIn(personnelRecord))
                 {
                     if (logIn.ShowDialog() != DialogResult.OK)
                     {
@@ -29,7 +31,7 @@ namespace Nuclear_Arsenal_Manager_program
                     }
                 }
 
-                using (Dashboard dashboard = new Dashboard())
+                using (Dashboard dashboard = new Dashboard(personnelRecord))
                 {
                     if (dashboard.ShowDialog() != DialogResult.Retry)
                     {

@@ -61,6 +61,7 @@
     <Compile Include="LogIn.Designer.cs">
       <DependentUpon>LogIn.cs</DependentUpon>
     </Compile>
+    <Compile Include="PersonnelRecord.cs" />
     <Compile Include="Profile.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,30 +16,35 @@ namespace Nuclear_Arsenal_Manager_program
     public partial class LogIn : Form
     {
         private string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=SARMS;Integrated Security=True;TrustServerCertificate=True;";
+        private int verifiedStaffId;
         private string verifiedUserId = string.Empty;
 
-        public LogIn()
+        // Reference of the PersonnelRecord
+        public PersonnelRecord NewRecord {  get; set; }
+
+        public LogIn(PersonnelRecord personnelRecord)
         {
             InitializeComponent();
+            NewRecord = personnelRecord; 
         }
 
         private void verifyButton_Click(object sender, EventArgs e)
         {
-            string id = idTextBox.Text.Trim();
+            string userId = idTextBox.Text.Trim();
             string hashedPassword = ComputeSha256Hash(passwordTextBox.Text.Trim());
             string clearance = positionComboBox.Text.Trim();
 
             // Fetch SecurityQuestion as well so we can show it to the user
-            string query = @"SELECT UserID, SecurityQuestion
-                     FROM STAFF
-                     WHERE UserID = @UserID
-                       AND PasswordHash = @PasswordHash
-                       AND Clearance = @Clearance";
+            string query = @"SELECT StaffID, UserID, SecurityQuestion
+                                FROM STAFF
+                                WHERE UserID = @UserID
+                                AND PasswordHash = @PasswordHash
+                                AND Clearance = @Clearance";
 
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
             using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
             {
-                sqlCommand.Parameters.AddWithValue("@UserID", id);
+                sqlCommand.Parameters.AddWithValue("@UserID", userId);
                 sqlCommand.Parameters.AddWithValue("@PasswordHash", hashedPassword);
                 sqlCommand.Parameters.AddWithValue("@Clearance", clearance);
 
@@ -49,6 +55,7 @@ namespace Nuclear_Arsenal_Manager_program
                     {
                         if (sqlDataReader.Read())
                         {
+                            verifiedStaffId = Convert.ToInt32(sqlDataReader["StaffID"]);
                             verifiedUserId = sqlDataReader["UserID"].ToString();
                             securityQuestionLabel.Text = sqlDataReader["SecurityQuestion"].ToString();
 
@@ -72,15 +79,14 @@ namespace Nuclear_Arsenal_Manager_program
 
         private void logInButton_Click(object sender, EventArgs e)
         {
-            wrongAnswerLabel.Visible = false;
-
+            string securityAnswer = securityQuestionTexBox.Text.Trim();
             string hashedSecurityAnswer = ComputeSha256Hash(securityQuestionTexBox.Text.Trim());
 
             // Check both the UserID and their SecurityAnswerHash
-            string query = @"SELECT UserID
-                     FROM STAFF
-                     WHERE UserID = @UserID
-                       AND SecurityAnswerHash = @SecurityAnswerHash";
+            string query = @"SELECT StaffID, UserID, FullName, Clearance, SecurityQuestion, SiteID
+                             FROM STAFF
+                             WHERE UserID = @UserID
+                             AND SecurityAnswerHash = @SecurityAnswerHash"; // Get all the info for PersonnelRecord
 
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
             using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
@@ -95,6 +101,24 @@ namespace Nuclear_Arsenal_Manager_program
                     {
                         if (sqlDataReader.Read())
                         {
+                            // Get the data for PersonnelRecord
+                            int staffId = Convert.ToInt32(sqlDataReader["StaffID"]);
+                            string userId = sqlDataReader["UserID"].ToString();
+                            string fullName = sqlDataReader["FullName"].ToString();
+                            string clearance = sqlDataReader["Clearance"].ToString();
+                            string securityQuestion = sqlDataReader["SecurityQuestion"].ToString();
+                            int? siteId = sqlDataReader["SiteID"] == DBNull.Value
+                                ? (int?)null
+                                : Convert.ToInt32(sqlDataReader["SiteID"]);
+
+                            // Set up the user's credentials
+                            NewRecord.StaffId = staffId;
+                            NewRecord.UserId = userId;
+                            NewRecord.FullName = fullName;
+                            NewRecord.Clearance = clearance;
+                            NewRecord.SecurityQuestion = securityQuestion;
+                            NewRecord.SiteId = siteId;
+
                             this.DialogResult = DialogResult.OK;
                         }
                         else
@@ -105,7 +129,10 @@ namespace Nuclear_Arsenal_Manager_program
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Database Error: " + ex.Message);
+                    MessageBox.Show(
+                        ex.GetType().Name + "\n\n" +
+                        ex.Message + "\n\n" +
+                        ex.StackTrace);
                 }
             }
         }
