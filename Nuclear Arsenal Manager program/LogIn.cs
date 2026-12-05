@@ -17,9 +17,30 @@ namespace Nuclear_Arsenal_Manager_program
             InitializeComponent();
         }
 
-        private void LogIn_Load(object sender, EventArgs e)
+        private void verifyButton_Click(object sender, EventArgs e)
         {
+            if (true)   // Verify with database
+            {
+                securityQuestionLabel.Visible = true;
+                securityQuestionTexBox.Visible = true;
+                logInButton.Visible = true;
+            }
+            else
+            {
+                wrongInfoLabel.Visible = true;
+            }
+        }
 
+        private void logInButton_Click(object sender, EventArgs e)
+        {
+            if (true)   // Verify with database
+            {
+                this.DialogResult = DialogResult.OK;
+            }
+            else
+            {
+                wrongAnswerLabel.Visible = true;
+            }
         }
     }
 }

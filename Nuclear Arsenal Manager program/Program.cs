@@ -16,7 +16,27 @@ namespace Nuclear_Arsenal_Manager_program
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Dashboard());
+
+            bool keepRunning = true;
+
+            while (keepRunning)
+            {
+                using (LogIn logIn = new LogIn())
+                {
+                    if (logIn.ShowDialog() != DialogResult.OK)
+                    {
+                        break;
+                    }
+                }
+
+                using (Dashboard dashboard = new Dashboard())
+                {
+                    if (dashboard.ShowDialog() != DialogResult.Retry)
+                    {
+                        keepRunning = false;
+                    }
+                }
+            }
         }
     }
 }

@@ -41,6 +41,8 @@
             this.positionLabel = new System.Windows.Forms.Label();
             this.logInLabel = new System.Windows.Forms.Label();
             this.verifyButton = new System.Windows.Forms.Button();
+            this.wrongInfoLabel = new System.Windows.Forms.Label();
+            this.wrongAnswerLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // titleLabel
@@ -79,9 +81,9 @@
             this.positionComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.positionComboBox.FormattingEnabled = true;
             this.positionComboBox.Items.AddRange(new object[] {
-            "Regular",
-            "Site Director",
-            "Administrator"});
+            "REGULAR",
+            "SITE DIRECTOR",
+            "ADMINISTRATOR"});
             this.positionComboBox.Location = new System.Drawing.Point(173, 193);
             this.positionComboBox.Name = "positionComboBox";
             this.positionComboBox.Size = new System.Drawing.Size(190, 24);
@@ -91,7 +93,7 @@
             // 
             this.securityQuestionLabel.AutoSize = true;
             this.securityQuestionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.securityQuestionLabel.Location = new System.Drawing.Point(91, 279);
+            this.securityQuestionLabel.Location = new System.Drawing.Point(91, 306);
             this.securityQuestionLabel.Name = "securityQuestionLabel";
             this.securityQuestionLabel.Size = new System.Drawing.Size(262, 16);
             this.securityQuestionLabel.TabIndex = 5;
@@ -102,13 +104,14 @@
             // 
             this.logInButton.AutoSize = true;
             this.logInButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.logInButton.Location = new System.Drawing.Point(185, 334);
+            this.logInButton.Location = new System.Drawing.Point(185, 361);
             this.logInButton.Name = "logInButton";
             this.logInButton.Size = new System.Drawing.Size(75, 30);
             this.logInButton.TabIndex = 6;
             this.logInButton.Text = "LOG IN";
             this.logInButton.UseVisualStyleBackColor = true;
             this.logInButton.Visible = false;
+            this.logInButton.Click += new System.EventHandler(this.logInButton_Click);
             // 
             // warningLabel
             // 
@@ -125,7 +128,7 @@
             // 
             this.securityQuestionTexBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.securityQuestionTexBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.securityQuestionTexBox.Location = new System.Drawing.Point(128, 306);
+            this.securityQuestionTexBox.Location = new System.Drawing.Point(128, 333);
             this.securityQuestionTexBox.Name = "securityQuestionTexBox";
             this.securityQuestionTexBox.Size = new System.Drawing.Size(189, 22);
             this.securityQuestionTexBox.TabIndex = 8;
@@ -181,12 +184,37 @@
             this.verifyButton.TabIndex = 13;
             this.verifyButton.Text = "VERIFY";
             this.verifyButton.UseVisualStyleBackColor = true;
+            this.verifyButton.Click += new System.EventHandler(this.verifyButton_Click);
+            // 
+            // wrongInfoLabel
+            // 
+            this.wrongInfoLabel.AutoSize = true;
+            this.wrongInfoLabel.ForeColor = System.Drawing.Color.Red;
+            this.wrongInfoLabel.Location = new System.Drawing.Point(158, 269);
+            this.wrongInfoLabel.Name = "wrongInfoLabel";
+            this.wrongInfoLabel.Size = new System.Drawing.Size(128, 13);
+            this.wrongInfoLabel.TabIndex = 14;
+            this.wrongInfoLabel.Text = "WRONG CREDENTIALS";
+            this.wrongInfoLabel.Visible = false;
+            // 
+            // wrongAnswerLabel
+            // 
+            this.wrongAnswerLabel.AutoSize = true;
+            this.wrongAnswerLabel.ForeColor = System.Drawing.Color.Red;
+            this.wrongAnswerLabel.Location = new System.Drawing.Point(172, 404);
+            this.wrongAnswerLabel.Name = "wrongAnswerLabel";
+            this.wrongAnswerLabel.Size = new System.Drawing.Size(101, 13);
+            this.wrongAnswerLabel.TabIndex = 15;
+            this.wrongAnswerLabel.Text = "WRONG ANSWER";
+            this.wrongAnswerLabel.Visible = false;
             // 
             // LogIn
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(444, 481);
+            this.Controls.Add(this.wrongAnswerLabel);
+            this.Controls.Add(this.wrongInfoLabel);
             this.Controls.Add(this.verifyButton);
             this.Controls.Add(this.logInLabel);
             this.Controls.Add(this.positionLabel);
@@ -204,7 +232,6 @@
             this.MinimumSize = new System.Drawing.Size(460, 520);
             this.Name = "LogIn";
             this.Text = "Strategic Arms Readiness Management System";
-            this.Load += new System.EventHandler(this.LogIn_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -225,6 +252,8 @@
         private System.Windows.Forms.Label positionLabel;
         private System.Windows.Forms.Label logInLabel;
         private System.Windows.Forms.Button verifyButton;
+        private System.Windows.Forms.Label wrongInfoLabel;
+        private System.Windows.Forms.Label wrongAnswerLabel;
     }
 }
 

@@ -16,5 +16,16 @@ namespace Nuclear_Arsenal_Manager_program
         {
             InitializeComponent();
         }
+
+        private void profileButton_Click(object sender, EventArgs e)
+        {
+            Profile profile = new Profile();
+            profile.Show();
+        }
+
+        private void logOutButton_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Retry;
+        }
     }
 }
