@@ -83,10 +83,11 @@ namespace Nuclear_Arsenal_Manager_program
             string hashedSecurityAnswer = ComputeSha256Hash(securityQuestionTexBox.Text.Trim());
 
             // Check both the UserID and their SecurityAnswerHash
-            string query = @"SELECT StaffID, UserID, FullName, Clearance, SecurityQuestion, SiteID
-                             FROM STAFF
-                             WHERE UserID = @UserID
-                             AND SecurityAnswerHash = @SecurityAnswerHash"; // Get all the info for PersonnelRecord
+            string query = @"SELECT s.StaffID, s.UserID, s.FullName, s.Clearance, s.SecurityQuestion, s.SiteID, st.SiteName
+                                FROM STAFF s
+                                LEFT JOIN SITES st ON s.SiteID = st.SiteID
+                                WHERE UserID = @UserID
+                                AND SecurityAnswerHash = @SecurityAnswerHash"; // Get all the info for PersonnelRecord
 
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
             using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
@@ -107,9 +108,9 @@ namespace Nuclear_Arsenal_Manager_program
                             string fullName = sqlDataReader["FullName"].ToString();
                             string clearance = sqlDataReader["Clearance"].ToString();
                             string securityQuestion = sqlDataReader["SecurityQuestion"].ToString();
-                            int? siteId = sqlDataReader["SiteID"] == DBNull.Value
-                                ? (int?)null
-                                : Convert.ToInt32(sqlDataReader["SiteID"]);
+
+                            int? siteId = sqlDataReader["SiteID"] == DBNull.Value ? (int?)null : Convert.ToInt32(sqlDataReader["SiteID"]);
+                            string siteName = sqlDataReader["SiteName"] == DBNull.Value ? null : sqlDataReader["SiteName"].ToString();
 
                             // Set up the user's credentials
                             NewRecord.StaffId = staffId;
@@ -118,6 +119,7 @@ namespace Nuclear_Arsenal_Manager_program
                             NewRecord.Clearance = clearance;
                             NewRecord.SecurityQuestion = securityQuestion;
                             NewRecord.SiteId = siteId;
+                            NewRecord.SiteName = siteName;
 
                             this.DialogResult = DialogResult.OK;
                         }

@@ -19,7 +19,7 @@ namespace Nuclear_Arsenal_Manager_program
             idLabel.Text = "ID: " + personnelRecord.UserId;
             fullNameLabel.Text = "FULL NAME: " + personnelRecord.FullName;
             clearanceLabel.Text = "CLEARANCE: " + personnelRecord.Clearance;
-            siteLabel.Text = "SITE: " + personnelRecord.SiteId;
+            siteLabel.Text = "SITE: " + personnelRecord.SiteName;
         }
     }
 }

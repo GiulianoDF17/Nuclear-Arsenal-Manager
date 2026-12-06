@@ -14,6 +14,7 @@ namespace Nuclear_Arsenal_Manager_program
         public string Clearance { get; set; }
         public string SecurityQuestion { get; set; }
         public int? SiteId { get; set; }
+        public string SiteName { get; set; }
 
         public PersonnelRecord()
         {
