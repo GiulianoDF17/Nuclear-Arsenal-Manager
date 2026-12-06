@@ -31,12 +31,36 @@
             this.communicationsTabControl = new System.Windows.Forms.TabControl();
             this.sitesTabPage = new System.Windows.Forms.TabPage();
             this.communicationsTabPage = new System.Windows.Forms.TabPage();
+            this.sitesLabel = new System.Windows.Forms.Label();
+            this.sitesDataGridView = new System.Windows.Forms.DataGridView();
+            this.refreshSitesButton = new System.Windows.Forms.Button();
+            this.inventoryLabel = new System.Windows.Forms.Label();
+            this.inventoryStatusComboBox = new System.Windows.Forms.ComboBox();
+            this.inventoryDataGridView = new System.Windows.Forms.DataGridView();
+            this.inventorySummaryLabel = new System.Windows.Forms.Label();
+            this.requestsLabel = new System.Windows.Forms.Label();
+            this.requestsDataGridView = new System.Windows.Forms.DataGridView();
+            this.newRequestLabel = new System.Windows.Forms.Label();
+            this.newRequestTextBox = new System.Windows.Forms.TextBox();
+            this.submitRequestButton = new System.Windows.Forms.Button();
+            this.reviewLabel = new System.Windows.Forms.Label();
+            this.approveButton = new System.Windows.Forms.Button();
+            this.rejectButton = new System.Windows.Forms.Button();
+            this.reportsLabel = new System.Windows.Forms.Label();
+            this.reportsDataGridView = new System.Windows.Forms.DataGridView();
+            this.refreshCommunicationsButton = new System.Windows.Forms.Button();
             this.welcomeLabel = new System.Windows.Forms.Label();
             this.titleLabel = new System.Windows.Forms.Label();
             this.statusLabel = new System.Windows.Forms.Label();
             this.logOutButton = new System.Windows.Forms.Button();
             this.profileButton = new System.Windows.Forms.Button();
             this.communicationsTabControl.SuspendLayout();
+            this.sitesTabPage.SuspendLayout();
+            this.communicationsTabPage.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.sitesDataGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.inventoryDataGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.requestsDataGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.reportsDataGridView)).BeginInit();
             this.SuspendLayout();
             // 
             // communicationsTabControl
@@ -55,6 +79,13 @@
             // 
             // sitesTabPage
             // 
+            this.sitesTabPage.Controls.Add(this.inventorySummaryLabel);
+            this.sitesTabPage.Controls.Add(this.inventoryDataGridView);
+            this.sitesTabPage.Controls.Add(this.inventoryStatusComboBox);
+            this.sitesTabPage.Controls.Add(this.inventoryLabel);
+            this.sitesTabPage.Controls.Add(this.refreshSitesButton);
+            this.sitesTabPage.Controls.Add(this.sitesDataGridView);
+            this.sitesTabPage.Controls.Add(this.sitesLabel);
             this.sitesTabPage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.sitesTabPage.Location = new System.Drawing.Point(4, 29);
             this.sitesTabPage.Name = "sitesTabPage";
@@ -66,6 +97,17 @@
             // 
             // communicationsTabPage
             // 
+            this.communicationsTabPage.Controls.Add(this.refreshCommunicationsButton);
+            this.communicationsTabPage.Controls.Add(this.reportsDataGridView);
+            this.communicationsTabPage.Controls.Add(this.reportsLabel);
+            this.communicationsTabPage.Controls.Add(this.rejectButton);
+            this.communicationsTabPage.Controls.Add(this.approveButton);
+            this.communicationsTabPage.Controls.Add(this.reviewLabel);
+            this.communicationsTabPage.Controls.Add(this.submitRequestButton);
+            this.communicationsTabPage.Controls.Add(this.newRequestTextBox);
+            this.communicationsTabPage.Controls.Add(this.newRequestLabel);
+            this.communicationsTabPage.Controls.Add(this.requestsDataGridView);
+            this.communicationsTabPage.Controls.Add(this.requestsLabel);
             this.communicationsTabPage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.communicationsTabPage.Location = new System.Drawing.Point(4, 29);
             this.communicationsTabPage.Name = "communicationsTabPage";
@@ -73,6 +115,210 @@
             this.communicationsTabPage.TabIndex = 2;
             this.communicationsTabPage.Text = "COMMUNICATIONS";
             this.communicationsTabPage.UseVisualStyleBackColor = true;
+            // 
+            // sitesLabel
+            // 
+            this.sitesLabel.AutoSize = true;
+            this.sitesLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.sitesLabel.Location = new System.Drawing.Point(10, 10);
+            this.sitesLabel.Name = "sitesLabel";
+            this.sitesLabel.Text = "SITES";
+            // 
+            // sitesDataGridView
+            // 
+            this.sitesDataGridView.AllowUserToAddRows = false;
+            this.sitesDataGridView.AllowUserToDeleteRows = false;
+            this.sitesDataGridView.AllowUserToResizeRows = false;
+            this.sitesDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.sitesDataGridView.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.sitesDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.sitesDataGridView.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.sitesDataGridView.Location = new System.Drawing.Point(10, 40);
+            this.sitesDataGridView.MultiSelect = false;
+            this.sitesDataGridView.Name = "sitesDataGridView";
+            this.sitesDataGridView.ReadOnly = true;
+            this.sitesDataGridView.RowHeadersVisible = false;
+            this.sitesDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.sitesDataGridView.Size = new System.Drawing.Size(560, 470);
+            this.sitesDataGridView.SelectionChanged += new System.EventHandler(this.sitesDataGridView_SelectionChanged);
+            // 
+            // refreshSitesButton
+            // 
+            this.refreshSitesButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.refreshSitesButton.Location = new System.Drawing.Point(440, 518);
+            this.refreshSitesButton.Name = "refreshSitesButton";
+            this.refreshSitesButton.Size = new System.Drawing.Size(130, 32);
+            this.refreshSitesButton.Text = "REFRESH";
+            this.refreshSitesButton.UseVisualStyleBackColor = true;
+            this.refreshSitesButton.Click += new System.EventHandler(this.refreshSitesButton_Click);
+            // 
+            // inventoryLabel
+            // 
+            this.inventoryLabel.AutoSize = true;
+            this.inventoryLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.inventoryLabel.Location = new System.Drawing.Point(590, 10);
+            this.inventoryLabel.Name = "inventoryLabel";
+            this.inventoryLabel.Text = "INVENTORY";
+            // 
+            // inventoryStatusComboBox
+            // 
+            this.inventoryStatusComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.inventoryStatusComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.inventoryStatusComboBox.FormattingEnabled = true;
+            this.inventoryStatusComboBox.Items.AddRange(new object[] {
+            "ALL STATUSES",
+            "Active",
+            "In Storage",
+            "In Transit",
+            "Under Maintenance",
+            "Decommissioned"});
+            this.inventoryStatusComboBox.Location = new System.Drawing.Point(1066, 10);
+            this.inventoryStatusComboBox.Name = "inventoryStatusComboBox";
+            this.inventoryStatusComboBox.Size = new System.Drawing.Size(180, 24);
+            this.inventoryStatusComboBox.SelectedIndexChanged += new System.EventHandler(this.inventoryStatusComboBox_SelectedIndexChanged);
+            // 
+            // inventoryDataGridView
+            // 
+            this.inventoryDataGridView.AllowUserToAddRows = false;
+            this.inventoryDataGridView.AllowUserToDeleteRows = false;
+            this.inventoryDataGridView.AllowUserToResizeRows = false;
+            this.inventoryDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.inventoryDataGridView.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.inventoryDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.inventoryDataGridView.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.inventoryDataGridView.Location = new System.Drawing.Point(590, 40);
+            this.inventoryDataGridView.MultiSelect = false;
+            this.inventoryDataGridView.Name = "inventoryDataGridView";
+            this.inventoryDataGridView.ReadOnly = true;
+            this.inventoryDataGridView.RowHeadersVisible = false;
+            this.inventoryDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.inventoryDataGridView.Size = new System.Drawing.Size(656, 470);
+            // 
+            // inventorySummaryLabel
+            // 
+            this.inventorySummaryLabel.AutoSize = true;
+            this.inventorySummaryLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.inventorySummaryLabel.Location = new System.Drawing.Point(590, 524);
+            this.inventorySummaryLabel.Name = "inventorySummaryLabel";
+            this.inventorySummaryLabel.Text = "NO SITE SELECTED";
+            // 
+            // requestsLabel
+            // 
+            this.requestsLabel.AutoSize = true;
+            this.requestsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.requestsLabel.Location = new System.Drawing.Point(10, 10);
+            this.requestsLabel.Name = "requestsLabel";
+            this.requestsLabel.Text = "REQUESTS";
+            // 
+            // requestsDataGridView
+            // 
+            this.requestsDataGridView.AllowUserToAddRows = false;
+            this.requestsDataGridView.AllowUserToDeleteRows = false;
+            this.requestsDataGridView.AllowUserToResizeRows = false;
+            this.requestsDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.requestsDataGridView.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.requestsDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.requestsDataGridView.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.requestsDataGridView.Location = new System.Drawing.Point(10, 40);
+            this.requestsDataGridView.MultiSelect = false;
+            this.requestsDataGridView.Name = "requestsDataGridView";
+            this.requestsDataGridView.ReadOnly = true;
+            this.requestsDataGridView.RowHeadersVisible = false;
+            this.requestsDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.requestsDataGridView.Size = new System.Drawing.Size(860, 250);
+            this.requestsDataGridView.SelectionChanged += new System.EventHandler(this.requestsDataGridView_SelectionChanged);
+            // 
+            // newRequestLabel
+            // 
+            this.newRequestLabel.AutoSize = true;
+            this.newRequestLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.newRequestLabel.Location = new System.Drawing.Point(890, 10);
+            this.newRequestLabel.Name = "newRequestLabel";
+            this.newRequestLabel.Text = "NEW REQUEST";
+            // 
+            // newRequestTextBox
+            // 
+            this.newRequestTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.newRequestTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.newRequestTextBox.Location = new System.Drawing.Point(890, 40);
+            this.newRequestTextBox.MaxLength = 1000;
+            this.newRequestTextBox.Multiline = true;
+            this.newRequestTextBox.Name = "newRequestTextBox";
+            this.newRequestTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.newRequestTextBox.Size = new System.Drawing.Size(356, 150);
+            // 
+            // submitRequestButton
+            // 
+            this.submitRequestButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.submitRequestButton.Location = new System.Drawing.Point(890, 198);
+            this.submitRequestButton.Name = "submitRequestButton";
+            this.submitRequestButton.Size = new System.Drawing.Size(170, 32);
+            this.submitRequestButton.Text = "SUBMIT";
+            this.submitRequestButton.UseVisualStyleBackColor = true;
+            this.submitRequestButton.Click += new System.EventHandler(this.submitRequestButton_Click);
+            // 
+            // reviewLabel
+            // 
+            this.reviewLabel.AutoSize = true;
+            this.reviewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.reviewLabel.Location = new System.Drawing.Point(890, 236);
+            this.reviewLabel.Name = "reviewLabel";
+            this.reviewLabel.Text = "REVIEW SELECTED REQUEST";
+            // 
+            // approveButton
+            // 
+            this.approveButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.approveButton.Location = new System.Drawing.Point(890, 258);
+            this.approveButton.Name = "approveButton";
+            this.approveButton.Size = new System.Drawing.Size(170, 32);
+            this.approveButton.Text = "APPROVE";
+            this.approveButton.UseVisualStyleBackColor = true;
+            this.approveButton.Click += new System.EventHandler(this.approveButton_Click);
+            // 
+            // rejectButton
+            // 
+            this.rejectButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rejectButton.Location = new System.Drawing.Point(1076, 258);
+            this.rejectButton.Name = "rejectButton";
+            this.rejectButton.Size = new System.Drawing.Size(170, 32);
+            this.rejectButton.Text = "REJECT";
+            this.rejectButton.UseVisualStyleBackColor = true;
+            this.rejectButton.Click += new System.EventHandler(this.rejectButton_Click);
+            // 
+            // reportsLabel
+            // 
+            this.reportsLabel.AutoSize = true;
+            this.reportsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.reportsLabel.Location = new System.Drawing.Point(10, 305);
+            this.reportsLabel.Name = "reportsLabel";
+            this.reportsLabel.Text = "REPORTS (ACTIVITY LOG)";
+            // 
+            // reportsDataGridView
+            // 
+            this.reportsDataGridView.AllowUserToAddRows = false;
+            this.reportsDataGridView.AllowUserToDeleteRows = false;
+            this.reportsDataGridView.AllowUserToResizeRows = false;
+            this.reportsDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.reportsDataGridView.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.reportsDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.reportsDataGridView.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.reportsDataGridView.Location = new System.Drawing.Point(10, 335);
+            this.reportsDataGridView.MultiSelect = false;
+            this.reportsDataGridView.Name = "reportsDataGridView";
+            this.reportsDataGridView.ReadOnly = true;
+            this.reportsDataGridView.RowHeadersVisible = false;
+            this.reportsDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.reportsDataGridView.Size = new System.Drawing.Size(1236, 178);
+            // 
+            // refreshCommunicationsButton
+            // 
+            this.refreshCommunicationsButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.refreshCommunicationsButton.Location = new System.Drawing.Point(1116, 520);
+            this.refreshCommunicationsButton.Name = "refreshCommunicationsButton";
+            this.refreshCommunicationsButton.Size = new System.Drawing.Size(130, 32);
+            this.refreshCommunicationsButton.Text = "REFRESH";
+            this.refreshCommunicationsButton.UseVisualStyleBackColor = true;
+            this.refreshCommunicationsButton.Click += new System.EventHandler(this.refreshCommunicationsButton_Click);
             // 
             // welcomeLabel
             // 
@@ -141,7 +387,16 @@
             this.MinimumSize = new System.Drawing.Size(1280, 720);
             this.Name = "Dashboard";
             this.Text = "Strategic Arms Readiness Management System";
+            this.Load += new System.EventHandler(this.Dashboard_Load);
             this.communicationsTabControl.ResumeLayout(false);
+            this.sitesTabPage.ResumeLayout(false);
+            this.sitesTabPage.PerformLayout();
+            this.communicationsTabPage.ResumeLayout(false);
+            this.communicationsTabPage.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.sitesDataGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.inventoryDataGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.requestsDataGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.reportsDataGridView)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -157,5 +412,23 @@
         private System.Windows.Forms.TabPage communicationsTabPage;
         private System.Windows.Forms.Button logOutButton;
         private System.Windows.Forms.Button profileButton;
+        private System.Windows.Forms.Label sitesLabel;
+        private System.Windows.Forms.DataGridView sitesDataGridView;
+        private System.Windows.Forms.Button refreshSitesButton;
+        private System.Windows.Forms.Label inventoryLabel;
+        private System.Windows.Forms.ComboBox inventoryStatusComboBox;
+        private System.Windows.Forms.DataGridView inventoryDataGridView;
+        private System.Windows.Forms.Label inventorySummaryLabel;
+        private System.Windows.Forms.Label requestsLabel;
+        private System.Windows.Forms.DataGridView requestsDataGridView;
+        private System.Windows.Forms.Label newRequestLabel;
+        private System.Windows.Forms.TextBox newRequestTextBox;
+        private System.Windows.Forms.Button submitRequestButton;
+        private System.Windows.Forms.Label reviewLabel;
+        private System.Windows.Forms.Button approveButton;
+        private System.Windows.Forms.Button rejectButton;
+        private System.Windows.Forms.Label reportsLabel;
+        private System.Windows.Forms.DataGridView reportsDataGridView;
+        private System.Windows.Forms.Button refreshCommunicationsButton;
     }
 }

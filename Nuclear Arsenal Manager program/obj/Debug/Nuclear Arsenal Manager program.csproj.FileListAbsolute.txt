@@ -10,3 +10,15 @@ D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Ma
 D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.LogIn.resources
 D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.Dashboard.resources
 D:\semester 3\Application development\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.Profile.resources
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\bin\Debug\Nuclear Arsenal Manager program.exe.config
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\bin\Debug\Nuclear Arsenal Manager program.exe
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\bin\Debug\Nuclear Arsenal Manager program.pdb
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear Arsenal Manager program.csproj.AssemblyReference.cache
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.Dashboard.resources
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.LogIn.resources
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.Profile.resources
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear_Arsenal_Manager_program.Properties.Resources.resources
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear Arsenal Manager program.csproj.GenerateResource.cache
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear Arsenal Manager program.csproj.CoreCompileInputs.cache
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear Arsenal Manager program.exe
+C:\Users\Giuliano Di Fulvio\source\repos\GiulianoDF17\Nuclear-Arsenal-Manager\Nuclear Arsenal Manager program\obj\Debug\Nuclear Arsenal Manager program.pdb
