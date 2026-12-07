@@ -131,9 +131,6 @@ DES ARMES STRATÉGIQUES</value>
   <data name="positionComboBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>184, 212</value>
   </data>
-  <data name="securityQuestionLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>91, 292</value>
-  </data>
   <data name="securityQuestionLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>262, 37</value>
   </data>
@@ -161,9 +158,6 @@ TOUT ACCÈS EST ENREGISTRÉ ET SURVEILLÉ.
 TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
 </value>
   </data>
-  <data name="securityQuestionTexBox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>128, 332</value>
-  </data>
   <data name="idLabel.Location" type="System.Drawing.Point, System.Drawing">
     <value>71, 150</value>
   </data>
@@ -189,7 +183,7 @@ TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
     <value>SE CONNECTER</value>
   </data>
   <data name="verifyButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>174, 242</value>
+    <value>174, 246</value>
   </data>
   <data name="verifyButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>96, 30</value>
@@ -198,7 +192,7 @@ TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
     <value>VÉRIFIER</value>
   </data>
   <data name="wrongInfoLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>89, 279</value>
+    <value>89, 281</value>
   </data>
   <data name="wrongInfoLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>267, 13</value>
