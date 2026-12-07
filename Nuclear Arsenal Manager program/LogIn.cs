@@ -18,6 +18,7 @@ namespace Nuclear_Arsenal_Manager_program
         private string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=SARMS;Integrated Security=True;TrustServerCertificate=True;";
         private int verifiedStaffId;
         private string verifiedUserId = string.Empty;
+        private string englishQuestion = string.Empty;
 
         // Reference of the PersonnelRecord
         public PersonnelRecord NewRecord {  get; set; }
@@ -60,7 +61,8 @@ namespace Nuclear_Arsenal_Manager_program
                         {
                             verifiedStaffId = Convert.ToInt32(sqlDataReader["StaffID"]);
                             verifiedUserId = sqlDataReader["UserID"].ToString();
-                            securityQuestionLabel.Text = sqlDataReader["SecurityQuestion"].ToString();
+                            englishQuestion = sqlDataReader["SecurityQuestion"].ToString();
+                            securityQuestionLabel.Text = SecurityQuestions.Translate(englishQuestion);
 
                             wrongInfoLabel.Visible = false;
                             securityQuestionLabel.Visible = true;
@@ -202,6 +204,11 @@ namespace Nuclear_Arsenal_Manager_program
                 {
                     control.Location = new Point((int)(point.X * scaleX), (int)(point.Y * scaleY));
                 }
+            }
+
+            if (englishQuestion != "")
+            {
+                securityQuestionLabel.Text = SecurityQuestions.Translate(englishQuestion);
             }
 
             this.ResumeLayout();
