@@ -122,6 +122,15 @@
 DES ARMES STRATÉGIQUES</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="idTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 148</value>
+  </data>
+  <data name="passwordTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 180</value>
+  </data>
+  <data name="positionComboBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 212</value>
+  </data>
   <data name="securityQuestionLabel.Location" type="System.Drawing.Point, System.Drawing">
     <value>91, 292</value>
   </data>
@@ -132,7 +141,7 @@ DES ARMES STRATÉGIQUES</value>
     <value>INSERER UNE QUESTION DE SÉCURITÉ PERSONNALISÉE</value>
   </data>
   <data name="logInButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>145, 360</value>
+    <value>150, 360</value>
   </data>
   <data name="logInButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>144, 30</value>
@@ -141,7 +150,7 @@ DES ARMES STRATÉGIQUES</value>
     <value>SE CONNECTER</value>
   </data>
   <data name="warningLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>29, 433</value>
+    <value>27, 433</value>
   </data>
   <data name="warningLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>391, 39</value>
@@ -156,10 +165,10 @@ TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
     <value>128, 332</value>
   </data>
   <data name="idLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>70, 150</value>
+    <value>71, 150</value>
   </data>
   <data name="passwordLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>60, 182</value>
+    <value>71, 182</value>
   </data>
   <data name="passwordLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>107, 16</value>
@@ -168,10 +177,10 @@ TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
     <value>MOT DE PASSE</value>
   </data>
   <data name="positionLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>70, 215</value>
+    <value>71, 215</value>
   </data>
   <data name="logInLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>139, 109</value>
+    <value>133, 109</value>
   </data>
   <data name="logInLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>178, 25</value>
@@ -180,7 +189,7 @@ TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
     <value>SE CONNECTER</value>
   </data>
   <data name="verifyButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>165, 242</value>
+    <value>174, 242</value>
   </data>
   <data name="verifyButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>96, 30</value>
@@ -189,7 +198,7 @@ TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
     <value>VÉRIFIER</value>
   </data>
   <data name="wrongInfoLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>96, 279</value>
+    <value>89, 279</value>
   </data>
   <data name="wrongInfoLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>267, 13</value>
@@ -198,7 +207,7 @@ TOUT ACCÈS NON AUTORISÉ OU ÉCHEC DE CONNEXION SERA DÉTECTÉ.
     <value>INFORMATIONS D'IDENTIFICATION INCORRECTES</value>
   </data>
   <data name="wrongAnswerLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>162, 393</value>
+    <value>164, 393</value>
   </data>
   <data name="wrongAnswerLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>117, 13</value>

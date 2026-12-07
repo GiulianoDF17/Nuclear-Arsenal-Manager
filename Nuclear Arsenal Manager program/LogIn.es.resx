@@ -121,6 +121,15 @@
     <value>SISTEMA DE GESTIÓN DE LA PREPARACIÓN DE ARMAS ESTRATÉGICAS</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="idTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>181, 148</value>
+  </data>
+  <data name="passwordTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>181, 180</value>
+  </data>
+  <data name="positionComboBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>181, 212</value>
+  </data>
   <data name="securityQuestionLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>262, 39</value>
   </data>
@@ -128,7 +137,7 @@
     <value>INSERTAR PREGUNTA DE SEGURIDAD PERSONALIZADA</value>
   </data>
   <data name="logInButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>173, 364</value>
+    <value>179, 364</value>
   </data>
   <data name="logInButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>86, 30</value>
@@ -137,7 +146,7 @@
     <value>ACCESO</value>
   </data>
   <data name="warningLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>30, 420</value>
+    <value>35, 420</value>
   </data>
   <data name="warningLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>375, 52</value>
@@ -152,8 +161,11 @@ FALLIDO DE INICIO DE SESIÓN SERÁ DETECTADO
   <data name="securityQuestionTexBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>128, 336</value>
   </data>
+  <data name="idLabel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>74, 150</value>
+  </data>
   <data name="passwordLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>66, 182</value>
+    <value>74, 182</value>
   </data>
   <data name="passwordLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>101, 16</value>
@@ -161,11 +173,14 @@ FALLIDO DE INICIO DE SESIÓN SERÁ DETECTADO
   <data name="passwordLabel.Text" xml:space="preserve">
     <value>CONTRASEÑA</value>
   </data>
+  <data name="positionLabel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>74, 215</value>
+  </data>
   <data name="positionLabel.Text" xml:space="preserve">
     <value>POSICIÓN</value>
   </data>
   <data name="logInLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>168, 109</value>
+    <value>172, 109</value>
   </data>
   <data name="logInLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 25</value>
@@ -183,7 +198,7 @@ FALLIDO DE INICIO DE SESIÓN SERÁ DETECTADO
     <value>VERIFICAR</value>
   </data>
   <data name="wrongInfoLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>125, 281</value>
+    <value>138, 281</value>
   </data>
   <data name="wrongInfoLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>169, 13</value>
@@ -192,15 +207,12 @@ FALLIDO DE INICIO DE SESIÓN SERÁ DETECTADO
     <value>CREDENCIALES INCORRECTAS</value>
   </data>
   <data name="wrongAnswerLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>149, 397</value>
+    <value>150, 397</value>
   </data>
   <data name="wrongAnswerLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>145, 13</value>
   </data>
   <data name="wrongAnswerLabel.Text" xml:space="preserve">
     <value>RESPUESTA INCORRECTA</value>
-  </data>
-  <data name="languageComboBox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>19, 109</value>
   </data>
 </root>

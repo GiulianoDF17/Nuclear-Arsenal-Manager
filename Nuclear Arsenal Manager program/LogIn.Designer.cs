@@ -54,21 +54,21 @@
             // 
             // idTextBox
             // 
-            this.idTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.idTextBox, "idTextBox");
+            this.idTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.idTextBox.Name = "idTextBox";
             // 
             // passwordTextBox
             // 
-            this.passwordTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.passwordTextBox, "passwordTextBox");
+            this.passwordTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.passwordTextBox.Name = "passwordTextBox";
             this.passwordTextBox.UseSystemPasswordChar = true;
             // 
             // positionComboBox
             // 
-            this.positionComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             resources.ApplyResources(this.positionComboBox, "positionComboBox");
+            this.positionComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.positionComboBox.FormattingEnabled = true;
             this.positionComboBox.Items.AddRange(new object[] {
             resources.GetString("positionComboBox.Items"),
@@ -95,8 +95,8 @@
             // 
             // securityQuestionTexBox
             // 
-            this.securityQuestionTexBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.securityQuestionTexBox, "securityQuestionTexBox");
+            this.securityQuestionTexBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.securityQuestionTexBox.Name = "securityQuestionTexBox";
             // 
             // idLabel
@@ -140,13 +140,13 @@
             // 
             // languageComboBox
             // 
+            resources.ApplyResources(this.languageComboBox, "languageComboBox");
             this.languageComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.languageComboBox.FormattingEnabled = true;
             this.languageComboBox.Items.AddRange(new object[] {
             resources.GetString("languageComboBox.Items"),
             resources.GetString("languageComboBox.Items1"),
             resources.GetString("languageComboBox.Items2")});
-            resources.ApplyResources(this.languageComboBox, "languageComboBox");
             this.languageComboBox.Name = "languageComboBox";
             this.languageComboBox.SelectionChangeCommitted += new System.EventHandler(this.languageComboBox_SelectionChangeCommitted);
             // 
