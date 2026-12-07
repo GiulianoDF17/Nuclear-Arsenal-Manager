@@ -25,7 +25,10 @@ namespace Nuclear_Arsenal_Manager_program
         public LogIn(PersonnelRecord personnelRecord)
         {
             InitializeComponent();
-            NewRecord = personnelRecord; 
+            NewRecord = personnelRecord;
+
+            string current = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+            languageComboBox.SelectedIndex = current == "fr" ? 1 : current == "es" ? 2 : 0;
         }
 
         private void verifyButton_Click(object sender, EventArgs e)
@@ -155,6 +158,53 @@ namespace Nuclear_Arsenal_Manager_program
                 }
                 return builder.ToString();
             }
+        }
+
+        private void languageComboBox_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            string[] codes = { "en", "fr", "es" };
+            System.Threading.Thread.CurrentThread.CurrentUICulture =
+                new System.Globalization.CultureInfo(codes[languageComboBox.SelectedIndex]);
+
+            ChangeLanguage();
+        }
+
+        // Changes the text on the form without closing it
+        // Changes the text, position and size of everything without closing the form
+        private void ChangeLanguage()
+        {
+            ComponentResourceManager resources = new ComponentResourceManager(typeof(LogIn));
+
+            float scaleX = 1, scaleY = 1;
+            if (resources.GetObject("$this.AutoScaleDimensions") is SizeF design)
+            {
+                scaleX = this.CurrentAutoScaleDimensions.Width / design.Width;
+                scaleY = this.CurrentAutoScaleDimensions.Height / design.Height;
+            }
+
+            this.SuspendLayout();
+
+            foreach (Control control in this.Controls)
+            {
+                bool keepText = control is TextBox || control is ComboBox || control == securityQuestionLabel;
+                string text = resources.GetString(control.Name + ".Text");
+                if (!keepText && text != null)
+                {
+                    control.Text = text;
+                }
+
+                if (resources.GetObject(control.Name + ".Size") is Size size)
+                {
+                    control.Size = new Size((int)(size.Width * scaleX), (int)(size.Height * scaleY));
+                }
+
+                if (resources.GetObject(control.Name + ".Location") is Point point)
+                {
+                    control.Location = new Point((int)(point.X * scaleX), (int)(point.Y * scaleY));
+                }
+            }
+
+            this.ResumeLayout();
         }
     }
 }

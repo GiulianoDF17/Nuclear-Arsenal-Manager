@@ -25,10 +25,9 @@ namespace Nuclear_Arsenal_Manager_program
             {
                 using (LogIn logIn = new LogIn(personnelRecord))
                 {
-                    if (logIn.ShowDialog() != DialogResult.OK)
-                    {
-                        break;
-                    }
+                    DialogResult result = logIn.ShowDialog();
+                    if (result == DialogResult.Retry) continue;
+                    if (result != DialogResult.OK) break;
                 }
 
                 using (Dashboard dashboard = new Dashboard(personnelRecord))
