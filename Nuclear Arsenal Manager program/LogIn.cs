@@ -62,7 +62,7 @@ namespace Nuclear_Arsenal_Manager_program
                             verifiedStaffId = Convert.ToInt32(sqlDataReader["StaffID"]);
                             verifiedUserId = sqlDataReader["UserID"].ToString();
                             englishQuestion = sqlDataReader["SecurityQuestion"].ToString().Trim();
-                            MessageBox.Show("[" + englishQuestion + "]\n" + System.Threading.Thread.CurrentThread.CurrentUICulture.Name + "\n" + SecurityQuestions.Translate(englishQuestion));
+                            securityQuestionLabel.Text = SecurityQuestions.Translate(englishQuestion);
 
                             wrongInfoLabel.Visible = false;
                             securityQuestionLabel.Visible = true;
