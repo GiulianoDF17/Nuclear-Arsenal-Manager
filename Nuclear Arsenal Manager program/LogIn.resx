@@ -122,23 +122,23 @@
     <value>444, 481</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="idLabel.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="logInButton.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="&gt;&gt;passwordLabel.Name" xml:space="preserve">
     <value>passwordLabel</value>
   </data>
-  <data name="securityQuestionTexBox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>128, 321</value>
+  <data name="&gt;&gt;logInLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="securityQuestionLabel.Text" xml:space="preserve">
     <value>INSERT CUSTOM SECURITY QUESTION</value>
   </data>
   <data name="positionLabel.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 9.75pt</value>
+  </data>
+  <data name="&gt;&gt;wrongAnswerLabel.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
   <data name="logInButton.Text" xml:space="preserve">
     <value>LOG IN</value>
@@ -164,6 +164,9 @@
   <data name="logInLabel.Location" type="System.Drawing.Point, System.Drawing">
     <value>179, 109</value>
   </data>
+  <data name="securityQuestionTexBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>128, 321</value>
+  </data>
   <data name="warningLabel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
   </data>
@@ -176,11 +179,14 @@
   <data name="&gt;&gt;securityQuestionLabel.ZOrder" xml:space="preserve">
     <value>11</value>
   </data>
+  <data name="positionComboBox.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
   <data name="securityQuestionTexBox.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="titleLabel.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 20.25pt, style=Bold</value>
+  <data name="idLabel.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
   <data name="languageComboBox.Items1" xml:space="preserve">
     <value>Français</value>
@@ -188,26 +194,20 @@
   <data name="positionLabel.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="positionComboBox.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
+  <data name="&gt;&gt;passwordTextBox.ZOrder" xml:space="preserve">
+    <value>13</value>
   </data>
   <data name="&gt;&gt;wrongInfoLabel.Name" xml:space="preserve">
     <value>wrongInfoLabel</value>
   </data>
+  <data name="titleLabel.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 20.25pt, style=Bold</value>
+  </data>
   <data name="languageComboBox.Items" xml:space="preserve">
     <value>English</value>
   </data>
-  <data name="logInLabel.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="&gt;&gt;warningLabel.ZOrder" xml:space="preserve">
     <value>9</value>
-  </data>
-  <data name="idTextBox.Size" type="System.Drawing.Size, System.Drawing">
-    <value>190, 22</value>
-  </data>
-  <data name="logInLabel.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 15.75pt</value>
   </data>
   <data name="&gt;&gt;logInButton.Name" xml:space="preserve">
     <value>logInButton</value>
@@ -248,6 +248,12 @@
   <data name="&gt;&gt;securityQuestionTexBox.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
+  <data name="languageComboBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 109</value>
+  </data>
+  <data name="&gt;&gt;idTextBox.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
   <data name="&gt;&gt;logInLabel.Name" xml:space="preserve">
     <value>logInLabel</value>
   </data>
@@ -268,6 +274,9 @@
   </data>
   <data name="&gt;&gt;titleLabel.Parent" xml:space="preserve">
     <value>$this</value>
+  </data>
+  <data name="&gt;&gt;warningLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="verifyButton.Text" xml:space="preserve">
     <value>VERIFY</value>
@@ -293,6 +302,9 @@
   <data name="&gt;&gt;idLabel.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="wrongAnswerLabel.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="wrongAnswerLabel.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -302,17 +314,11 @@
   <data name="warningLabel.Location" type="System.Drawing.Point, System.Drawing">
     <value>50, 433</value>
   </data>
-  <data name="&gt;&gt;positionComboBox.Name" xml:space="preserve">
-    <value>positionComboBox</value>
-  </data>
   <data name="verifyButton.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
   </data>
   <data name="passwordTextBox.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 9.75pt</value>
-  </data>
-  <data name="logInButton.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="&gt;&gt;verifyButton.Name" xml:space="preserve">
     <value>verifyButton</value>
@@ -338,8 +344,8 @@
   <data name="&gt;&gt;logInButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="wrongAnswerLabel.Text" xml:space="preserve">
-    <value>WRONG ANSWER</value>
+  <data name="&gt;&gt;titleLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="wrongInfoLabel.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -349,9 +355,6 @@
   </data>
   <data name="passwordLabel.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
-  </data>
-  <data name="idLabel.TabIndex" type="System.Int32, mscorlib">
-    <value>9</value>
   </data>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>6, 13</value>
@@ -368,8 +371,8 @@
   <data name="$this.MinimumSize" type="System.Drawing.Size, System.Drawing">
     <value>460, 520</value>
   </data>
-  <data name="securityQuestionLabel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
+  <data name="logInLabel.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 15.75pt</value>
   </data>
   <data name="wrongAnswerLabel.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -380,14 +383,17 @@
   <data name="positionComboBox.Size" type="System.Drawing.Size, System.Drawing">
     <value>190, 24</value>
   </data>
+  <data name="&gt;&gt;languageComboBox.Name" xml:space="preserve">
+    <value>languageComboBox</value>
+  </data>
   <data name="passwordLabel.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="passwordLabel.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 9.75pt</value>
   </data>
-  <data name="&gt;&gt;languageComboBox.Name" xml:space="preserve">
-    <value>languageComboBox</value>
+  <data name="positionComboBox.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 9.75pt</value>
   </data>
   <data name="&gt;&gt;wrongInfoLabel.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -400,6 +406,9 @@
   </data>
   <data name="wrongInfoLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>128, 13</value>
+  </data>
+  <data name="securityQuestionLabel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
   </data>
   <data name="languageComboBox.Items2" xml:space="preserve">
     <value>Español</value>
@@ -421,11 +430,8 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   <data name="securityQuestionLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>262, 16</value>
   </data>
-  <data name="&gt;&gt;positionLabel.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="positionComboBox.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 9.75pt</value>
+  <data name="positionComboBox.Items1" xml:space="preserve">
+    <value>SITE DIRECTOR</value>
   </data>
   <data name="&gt;&gt;wrongAnswerLabel.Name" xml:space="preserve">
     <value>wrongAnswerLabel</value>
@@ -442,14 +448,17 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   <data name="&gt;&gt;wrongAnswerLabel.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="wrongAnswerLabel.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="&gt;&gt;positionLabel.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
   <data name="&gt;&gt;logInLabel.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
-  <data name="&gt;&gt;wrongAnswerLabel.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="wrongAnswerLabel.Text" xml:space="preserve">
+    <value>WRONG ANSWER</value>
+  </data>
+  <data name="idLabel.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
   </data>
   <data name="&gt;&gt;positionLabel.ZOrder" xml:space="preserve">
     <value>5</value>
@@ -475,17 +484,11 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   <data name="positionLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>70, 16</value>
   </data>
-  <data name="&gt;&gt;positionLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;wrongAnswerLabel.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="positionLabel.Text" xml:space="preserve">
     <value>POSITION</value>
-  </data>
-  <data name="&gt;&gt;titleLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="passwordLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>86, 16</value>
@@ -495,9 +498,6 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   </data>
   <data name="&gt;&gt;idLabel.ZOrder" xml:space="preserve">
     <value>7</value>
-  </data>
-  <data name="titleLabel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;securityQuestionTexBox.Name" xml:space="preserve">
     <value>securityQuestionTexBox</value>
@@ -523,11 +523,11 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   <data name="passwordLabel.Text" xml:space="preserve">
     <value>PASSWORD</value>
   </data>
-  <data name="&gt;&gt;warningLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;positionComboBox.Name" xml:space="preserve">
+    <value>positionComboBox</value>
   </data>
-  <data name="languageComboBox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>19, 109</value>
+  <data name="logInButton.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
   <data name="&gt;&gt;titleLabel.Name" xml:space="preserve">
     <value>titleLabel</value>
@@ -550,14 +550,14 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   <data name="&gt;&gt;verifyButton.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="&gt;&gt;idTextBox.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="titleLabel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;securityQuestionTexBox.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;passwordTextBox.ZOrder" xml:space="preserve">
-    <value>13</value>
+  <data name="idTextBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>190, 22</value>
   </data>
   <data name="securityQuestionLabel.Location" type="System.Drawing.Point, System.Drawing">
     <value>91, 294</value>
@@ -565,8 +565,8 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   <data name="verifyButton.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="&gt;&gt;logInLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="logInLabel.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
   <data name="&gt;&gt;warningLabel.Name" xml:space="preserve">
     <value>warningLabel</value>
@@ -586,8 +586,8 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   <data name="positionComboBox.Items2" xml:space="preserve">
     <value>ADMINISTRATOR</value>
   </data>
-  <data name="positionComboBox.Items1" xml:space="preserve">
-    <value>SITE DIRECTOR</value>
+  <data name="&gt;&gt;positionLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;verifyButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -618,5 +618,8 @@ UNAUTHORIZED ACCESS OR FAILED LOG IN WILL BE DETECTED</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
+  </metadata>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>st-ZA</value>
   </metadata>
 </root>
