@@ -49,19 +49,14 @@
             this.newRequestLabel = new System.Windows.Forms.Label();
             this.requestsDataGridView = new System.Windows.Forms.DataGridView();
             this.requestsLabel = new System.Windows.Forms.Label();
-            this.welcomeLabel = new System.Windows.Forms.Label();
-            this.titleLabel = new System.Windows.Forms.Label();
-            this.statusLabel = new System.Windows.Forms.Label();
-            this.logOutButton = new System.Windows.Forms.Button();
-            this.profileButton = new System.Windows.Forms.Button();
             this.operationsTabPage = new System.Windows.Forms.TabPage();
-            this.siteInformationLabel = new System.Windows.Forms.Label();
-            this.actionCenterLabel = new System.Windows.Forms.Label();
-            this.actionCenterTabControl = new System.Windows.Forms.TabControl();
-            this.inventoryTabPage = new System.Windows.Forms.TabPage();
-            this.personnelTabPage = new System.Windows.Forms.TabPage();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.transfersLabel = new System.Windows.Forms.Label();
+            this.transfersDataGridView = new System.Windows.Forms.DataGridView();
+            this.approveTransferButton = new System.Windows.Forms.Button();
+            this.rejectTransferButton = new System.Windows.Forms.Button();
+            this.completeTransferButton = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.operationsSiteComboBox = new System.Windows.Forms.ComboBox();
             this.siteRegionLabel = new System.Windows.Forms.Label();
             this.siteSecurityLabel = new System.Windows.Forms.Label();
@@ -70,11 +65,8 @@
             this.siteDirectorLabel = new System.Windows.Forms.Label();
             this.sitePersonnelLabel = new System.Windows.Forms.Label();
             this.refreshOperationsButton = new System.Windows.Forms.Button();
-            this.transfersLabel = new System.Windows.Forms.Label();
-            this.transfersDataGridView = new System.Windows.Forms.DataGridView();
-            this.approveTransferButton = new System.Windows.Forms.Button();
-            this.rejectTransferButton = new System.Windows.Forms.Button();
-            this.completeTransferButton = new System.Windows.Forms.Button();
+            this.actionCenterTabControl = new System.Windows.Forms.TabControl();
+            this.inventoryTabPage = new System.Windows.Forms.TabPage();
             this.operationsAssetsDataGridView = new System.Windows.Forms.DataGridView();
             this.changeStatusLabel = new System.Windows.Forms.Label();
             this.newStatusComboBox = new System.Windows.Forms.ComboBox();
@@ -83,12 +75,21 @@
             this.destinationComboBox = new System.Windows.Forms.ComboBox();
             this.requestTransferButton = new System.Windows.Forms.Button();
             this.assetRulesLabel = new System.Windows.Forms.Label();
+            this.personnelTabPage = new System.Windows.Forms.TabPage();
             this.personnelDataGridView = new System.Windows.Forms.DataGridView();
             this.assignStaffLabel = new System.Windows.Forms.Label();
             this.assignStaffComboBox = new System.Windows.Forms.ComboBox();
             this.assignStaffButton = new System.Windows.Forms.Button();
             this.removeStaffLabel = new System.Windows.Forms.Label();
             this.removeStaffButton = new System.Windows.Forms.Button();
+            this.actionCenterLabel = new System.Windows.Forms.Label();
+            this.siteInformationLabel = new System.Windows.Forms.Label();
+            this.welcomeLabel = new System.Windows.Forms.Label();
+            this.titleLabel = new System.Windows.Forms.Label();
+            this.statusLabel = new System.Windows.Forms.Label();
+            this.logOutButton = new System.Windows.Forms.Button();
+            this.profileButton = new System.Windows.Forms.Button();
+            this.languageComboBox = new System.Windows.Forms.ComboBox();
             this.communicationsTabControl.SuspendLayout();
             this.sitesTabPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.inventoryDataGridView)).BeginInit();
@@ -97,13 +98,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.reportsDataGridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.requestsDataGridView)).BeginInit();
             this.operationsTabPage.SuspendLayout();
-            this.actionCenterTabControl.SuspendLayout();
-            this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
-            this.inventoryTabPage.SuspendLayout();
-            this.personnelTabPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.transfersDataGridView)).BeginInit();
+            this.panel1.SuspendLayout();
+            this.actionCenterTabControl.SuspendLayout();
+            this.inventoryTabPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.operationsAssetsDataGridView)).BeginInit();
+            this.personnelTabPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.personnelDataGridView)).BeginInit();
             this.SuspendLayout();
             // 
@@ -390,58 +391,6 @@
             this.requestsLabel.TabIndex = 10;
             this.requestsLabel.Text = "REQUESTS";
             // 
-            // welcomeLabel
-            // 
-            this.welcomeLabel.AutoSize = true;
-            this.welcomeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.welcomeLabel.Location = new System.Drawing.Point(12, 40);
-            this.welcomeLabel.Name = "welcomeLabel";
-            this.welcomeLabel.Size = new System.Drawing.Size(191, 25);
-            this.welcomeLabel.TabIndex = 1;
-            this.welcomeLabel.Text = "WELCOME, USER";
-            // 
-            // titleLabel
-            // 
-            this.titleLabel.AutoSize = true;
-            this.titleLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.titleLabel.Location = new System.Drawing.Point(12, 9);
-            this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(782, 31);
-            this.titleLabel.TabIndex = 2;
-            this.titleLabel.Text = "STRATEGIC ARMS READINESS MANAGEMENT SYSTEM";
-            // 
-            // statusLabel
-            // 
-            this.statusLabel.AutoSize = true;
-            this.statusLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.statusLabel.Location = new System.Drawing.Point(12, 65);
-            this.statusLabel.Name = "statusLabel";
-            this.statusLabel.Size = new System.Drawing.Size(142, 20);
-            this.statusLabel.TabIndex = 3;
-            this.statusLabel.Text = "STATUS: STABLE";
-            // 
-            // logOutButton
-            // 
-            this.logOutButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.logOutButton.Location = new System.Drawing.Point(1122, 48);
-            this.logOutButton.Name = "logOutButton";
-            this.logOutButton.Size = new System.Drawing.Size(130, 30);
-            this.logOutButton.TabIndex = 4;
-            this.logOutButton.Text = "END SESSION";
-            this.logOutButton.UseVisualStyleBackColor = true;
-            this.logOutButton.Click += new System.EventHandler(this.logOutButton_Click);
-            // 
-            // profileButton
-            // 
-            this.profileButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.profileButton.Location = new System.Drawing.Point(1122, 12);
-            this.profileButton.Name = "profileButton";
-            this.profileButton.Size = new System.Drawing.Size(130, 30);
-            this.profileButton.TabIndex = 5;
-            this.profileButton.Text = "PROFILE";
-            this.profileButton.UseVisualStyleBackColor = true;
-            this.profileButton.Click += new System.EventHandler(this.profileButton_Click);
-            // 
             // operationsTabPage
             // 
             this.operationsTabPage.Controls.Add(this.panel2);
@@ -457,71 +406,79 @@
             this.operationsTabPage.Text = "OPERATIONS";
             this.operationsTabPage.UseVisualStyleBackColor = true;
             // 
-            // siteInformationLabel
+            // panel2
             // 
-            this.siteInformationLabel.AutoSize = true;
-            this.siteInformationLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.siteInformationLabel.Location = new System.Drawing.Point(10, 10);
-            this.siteInformationLabel.Name = "siteInformationLabel";
-            this.siteInformationLabel.Size = new System.Drawing.Size(176, 20);
-            this.siteInformationLabel.TabIndex = 6;
-            this.siteInformationLabel.Text = "SITE INFORMATION";
+            this.panel2.Controls.Add(this.transfersLabel);
+            this.panel2.Controls.Add(this.transfersDataGridView);
+            this.panel2.Controls.Add(this.approveTransferButton);
+            this.panel2.Controls.Add(this.rejectTransferButton);
+            this.panel2.Controls.Add(this.completeTransferButton);
+            this.panel2.Location = new System.Drawing.Point(10, 304);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(390, 244);
+            this.panel2.TabIndex = 11;
             // 
-            // actionCenterLabel
+            // transfersLabel
             // 
-            this.actionCenterLabel.AutoSize = true;
-            this.actionCenterLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.actionCenterLabel.Location = new System.Drawing.Point(420, 10);
-            this.actionCenterLabel.Name = "actionCenterLabel";
-            this.actionCenterLabel.Size = new System.Drawing.Size(150, 20);
-            this.actionCenterLabel.TabIndex = 8;
-            this.actionCenterLabel.Text = "ACTION CENTER";
+            this.transfersLabel.AutoSize = true;
+            this.transfersLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.transfersLabel.Location = new System.Drawing.Point(0, 0);
+            this.transfersLabel.Name = "transfersLabel";
+            this.transfersLabel.Size = new System.Drawing.Size(116, 20);
+            this.transfersLabel.TabIndex = 0;
+            this.transfersLabel.Text = "TRANSFERS";
             // 
-            // actionCenterTabControl
+            // transfersDataGridView
             // 
-            this.actionCenterTabControl.Controls.Add(this.inventoryTabPage);
-            this.actionCenterTabControl.Controls.Add(this.personnelTabPage);
-            this.actionCenterTabControl.ItemSize = new System.Drawing.Size(200, 25);
-            this.actionCenterTabControl.Location = new System.Drawing.Point(420, 40);
-            this.actionCenterTabControl.Name = "actionCenterTabControl";
-            this.actionCenterTabControl.SelectedIndex = 0;
-            this.actionCenterTabControl.Size = new System.Drawing.Size(828, 512);
-            this.actionCenterTabControl.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
-            this.actionCenterTabControl.TabIndex = 9;
+            this.transfersDataGridView.AllowUserToAddRows = false;
+            this.transfersDataGridView.AllowUserToDeleteRows = false;
+            this.transfersDataGridView.AllowUserToResizeRows = false;
+            this.transfersDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.transfersDataGridView.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.transfersDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.transfersDataGridView.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.transfersDataGridView.Location = new System.Drawing.Point(0, 28);
+            this.transfersDataGridView.MultiSelect = false;
+            this.transfersDataGridView.Name = "transfersDataGridView";
+            this.transfersDataGridView.ReadOnly = true;
+            this.transfersDataGridView.RowHeadersVisible = false;
+            this.transfersDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.transfersDataGridView.Size = new System.Drawing.Size(390, 176);
+            this.transfersDataGridView.TabIndex = 1;
+            this.transfersDataGridView.SelectionChanged += new System.EventHandler(this.transfersDataGridView_SelectionChanged);
             // 
-            // inventoryTabPage
+            // approveTransferButton
             // 
-            this.inventoryTabPage.Controls.Add(this.operationsAssetsDataGridView);
-            this.inventoryTabPage.Controls.Add(this.changeStatusLabel);
-            this.inventoryTabPage.Controls.Add(this.newStatusComboBox);
-            this.inventoryTabPage.Controls.Add(this.updateStatusButton);
-            this.inventoryTabPage.Controls.Add(this.transferToLabel);
-            this.inventoryTabPage.Controls.Add(this.destinationComboBox);
-            this.inventoryTabPage.Controls.Add(this.requestTransferButton);
-            this.inventoryTabPage.Controls.Add(this.assetRulesLabel);
-            this.inventoryTabPage.Location = new System.Drawing.Point(4, 29);
-            this.inventoryTabPage.Name = "inventoryTabPage";
-            this.inventoryTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.inventoryTabPage.Size = new System.Drawing.Size(820, 479);
-            this.inventoryTabPage.TabIndex = 0;
-            this.inventoryTabPage.Text = "INVENTORY";
-            this.inventoryTabPage.UseVisualStyleBackColor = true;
+            this.approveTransferButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.approveTransferButton.Location = new System.Drawing.Point(0, 212);
+            this.approveTransferButton.Name = "approveTransferButton";
+            this.approveTransferButton.Size = new System.Drawing.Size(110, 28);
+            this.approveTransferButton.TabIndex = 2;
+            this.approveTransferButton.Text = "APPROVE";
+            this.approveTransferButton.UseVisualStyleBackColor = true;
+            this.approveTransferButton.Click += new System.EventHandler(this.approveTransferButton_Click);
             // 
-            // personnelTabPage
+            // rejectTransferButton
             // 
-            this.personnelTabPage.Controls.Add(this.personnelDataGridView);
-            this.personnelTabPage.Controls.Add(this.assignStaffLabel);
-            this.personnelTabPage.Controls.Add(this.assignStaffComboBox);
-            this.personnelTabPage.Controls.Add(this.assignStaffButton);
-            this.personnelTabPage.Controls.Add(this.removeStaffLabel);
-            this.personnelTabPage.Controls.Add(this.removeStaffButton);
-            this.personnelTabPage.Location = new System.Drawing.Point(4, 29);
-            this.personnelTabPage.Name = "personnelTabPage";
-            this.personnelTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.personnelTabPage.Size = new System.Drawing.Size(820, 479);
-            this.personnelTabPage.TabIndex = 1;
-            this.personnelTabPage.Text = "PERSONNEL";
-            this.personnelTabPage.UseVisualStyleBackColor = true;
+            this.rejectTransferButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rejectTransferButton.Location = new System.Drawing.Point(120, 212);
+            this.rejectTransferButton.Name = "rejectTransferButton";
+            this.rejectTransferButton.Size = new System.Drawing.Size(110, 28);
+            this.rejectTransferButton.TabIndex = 3;
+            this.rejectTransferButton.Text = "REJECT";
+            this.rejectTransferButton.UseVisualStyleBackColor = true;
+            this.rejectTransferButton.Click += new System.EventHandler(this.rejectTransferButton_Click);
+            // 
+            // completeTransferButton
+            // 
+            this.completeTransferButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.completeTransferButton.Location = new System.Drawing.Point(240, 212);
+            this.completeTransferButton.Name = "completeTransferButton";
+            this.completeTransferButton.Size = new System.Drawing.Size(150, 28);
+            this.completeTransferButton.TabIndex = 4;
+            this.completeTransferButton.Text = "CONFIRM ARRIVAL";
+            this.completeTransferButton.UseVisualStyleBackColor = true;
+            this.completeTransferButton.Click += new System.EventHandler(this.completeTransferButton_Click);
             // 
             // panel1
             // 
@@ -537,18 +494,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(390, 244);
             this.panel1.TabIndex = 10;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.transfersLabel);
-            this.panel2.Controls.Add(this.transfersDataGridView);
-            this.panel2.Controls.Add(this.approveTransferButton);
-            this.panel2.Controls.Add(this.rejectTransferButton);
-            this.panel2.Controls.Add(this.completeTransferButton);
-            this.panel2.Location = new System.Drawing.Point(10, 304);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(390, 244);
-            this.panel2.TabIndex = 11;
             // 
             // operationsSiteComboBox
             // 
@@ -632,67 +577,35 @@
             this.refreshOperationsButton.UseVisualStyleBackColor = true;
             this.refreshOperationsButton.Click += new System.EventHandler(this.refreshOperationsButton_Click);
             // 
-            // transfersLabel
+            // actionCenterTabControl
             // 
-            this.transfersLabel.AutoSize = true;
-            this.transfersLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.transfersLabel.Location = new System.Drawing.Point(0, 0);
-            this.transfersLabel.Name = "transfersLabel";
-            this.transfersLabel.Size = new System.Drawing.Size(115, 20);
-            this.transfersLabel.TabIndex = 0;
-            this.transfersLabel.Text = "TRANSFERS";
+            this.actionCenterTabControl.Controls.Add(this.inventoryTabPage);
+            this.actionCenterTabControl.Controls.Add(this.personnelTabPage);
+            this.actionCenterTabControl.ItemSize = new System.Drawing.Size(200, 25);
+            this.actionCenterTabControl.Location = new System.Drawing.Point(420, 40);
+            this.actionCenterTabControl.Name = "actionCenterTabControl";
+            this.actionCenterTabControl.SelectedIndex = 0;
+            this.actionCenterTabControl.Size = new System.Drawing.Size(828, 512);
+            this.actionCenterTabControl.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.actionCenterTabControl.TabIndex = 9;
             // 
-            // transfersDataGridView
+            // inventoryTabPage
             // 
-            this.transfersDataGridView.AllowUserToAddRows = false;
-            this.transfersDataGridView.AllowUserToDeleteRows = false;
-            this.transfersDataGridView.AllowUserToResizeRows = false;
-            this.transfersDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.transfersDataGridView.BackgroundColor = System.Drawing.SystemColors.Window;
-            this.transfersDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.transfersDataGridView.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.transfersDataGridView.Location = new System.Drawing.Point(0, 28);
-            this.transfersDataGridView.MultiSelect = false;
-            this.transfersDataGridView.Name = "transfersDataGridView";
-            this.transfersDataGridView.ReadOnly = true;
-            this.transfersDataGridView.RowHeadersVisible = false;
-            this.transfersDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.transfersDataGridView.Size = new System.Drawing.Size(390, 176);
-            this.transfersDataGridView.TabIndex = 1;
-            this.transfersDataGridView.SelectionChanged += new System.EventHandler(this.transfersDataGridView_SelectionChanged);
-            // 
-            // approveTransferButton
-            // 
-            this.approveTransferButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.approveTransferButton.Location = new System.Drawing.Point(0, 212);
-            this.approveTransferButton.Name = "approveTransferButton";
-            this.approveTransferButton.Size = new System.Drawing.Size(110, 28);
-            this.approveTransferButton.TabIndex = 2;
-            this.approveTransferButton.Text = "APPROVE";
-            this.approveTransferButton.UseVisualStyleBackColor = true;
-            this.approveTransferButton.Click += new System.EventHandler(this.approveTransferButton_Click);
-            // 
-            // rejectTransferButton
-            // 
-            this.rejectTransferButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rejectTransferButton.Location = new System.Drawing.Point(120, 212);
-            this.rejectTransferButton.Name = "rejectTransferButton";
-            this.rejectTransferButton.Size = new System.Drawing.Size(110, 28);
-            this.rejectTransferButton.TabIndex = 3;
-            this.rejectTransferButton.Text = "REJECT";
-            this.rejectTransferButton.UseVisualStyleBackColor = true;
-            this.rejectTransferButton.Click += new System.EventHandler(this.rejectTransferButton_Click);
-            // 
-            // completeTransferButton
-            // 
-            this.completeTransferButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.completeTransferButton.Location = new System.Drawing.Point(240, 212);
-            this.completeTransferButton.Name = "completeTransferButton";
-            this.completeTransferButton.Size = new System.Drawing.Size(150, 28);
-            this.completeTransferButton.TabIndex = 4;
-            this.completeTransferButton.Text = "CONFIRM ARRIVAL";
-            this.completeTransferButton.UseVisualStyleBackColor = true;
-            this.completeTransferButton.Click += new System.EventHandler(this.completeTransferButton_Click);
+            this.inventoryTabPage.Controls.Add(this.operationsAssetsDataGridView);
+            this.inventoryTabPage.Controls.Add(this.changeStatusLabel);
+            this.inventoryTabPage.Controls.Add(this.newStatusComboBox);
+            this.inventoryTabPage.Controls.Add(this.updateStatusButton);
+            this.inventoryTabPage.Controls.Add(this.transferToLabel);
+            this.inventoryTabPage.Controls.Add(this.destinationComboBox);
+            this.inventoryTabPage.Controls.Add(this.requestTransferButton);
+            this.inventoryTabPage.Controls.Add(this.assetRulesLabel);
+            this.inventoryTabPage.Location = new System.Drawing.Point(4, 29);
+            this.inventoryTabPage.Name = "inventoryTabPage";
+            this.inventoryTabPage.Padding = new System.Windows.Forms.Padding(3);
+            this.inventoryTabPage.Size = new System.Drawing.Size(820, 479);
+            this.inventoryTabPage.TabIndex = 0;
+            this.inventoryTabPage.Text = "INVENTORY";
+            this.inventoryTabPage.UseVisualStyleBackColor = true;
             // 
             // operationsAssetsDataGridView
             // 
@@ -719,7 +632,7 @@
             this.changeStatusLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.changeStatusLabel.Location = new System.Drawing.Point(10, 384);
             this.changeStatusLabel.Name = "changeStatusLabel";
-            this.changeStatusLabel.Size = new System.Drawing.Size(115, 16);
+            this.changeStatusLabel.Size = new System.Drawing.Size(122, 16);
             this.changeStatusLabel.TabIndex = 1;
             this.changeStatusLabel.Text = "CHANGE STATUS";
             // 
@@ -755,7 +668,7 @@
             this.transferToLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.transferToLabel.Location = new System.Drawing.Point(430, 384);
             this.transferToLabel.Name = "transferToLabel";
-            this.transferToLabel.Size = new System.Drawing.Size(165, 16);
+            this.transferToLabel.Size = new System.Drawing.Size(172, 16);
             this.transferToLabel.TabIndex = 4;
             this.transferToLabel.Text = "REQUEST TRANSFER TO";
             // 
@@ -786,9 +699,25 @@
             this.assetRulesLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.assetRulesLabel.Location = new System.Drawing.Point(10, 448);
             this.assetRulesLabel.Name = "assetRulesLabel";
-            this.assetRulesLabel.Size = new System.Drawing.Size(440, 16);
+            this.assetRulesLabel.Size = new System.Drawing.Size(424, 16);
             this.assetRulesLabel.TabIndex = 7;
             this.assetRulesLabel.Text = "Assets with an open transfer are locked until it is rejected or completed.";
+            // 
+            // personnelTabPage
+            // 
+            this.personnelTabPage.Controls.Add(this.personnelDataGridView);
+            this.personnelTabPage.Controls.Add(this.assignStaffLabel);
+            this.personnelTabPage.Controls.Add(this.assignStaffComboBox);
+            this.personnelTabPage.Controls.Add(this.assignStaffButton);
+            this.personnelTabPage.Controls.Add(this.removeStaffLabel);
+            this.personnelTabPage.Controls.Add(this.removeStaffButton);
+            this.personnelTabPage.Location = new System.Drawing.Point(4, 29);
+            this.personnelTabPage.Name = "personnelTabPage";
+            this.personnelTabPage.Padding = new System.Windows.Forms.Padding(3);
+            this.personnelTabPage.Size = new System.Drawing.Size(820, 479);
+            this.personnelTabPage.TabIndex = 1;
+            this.personnelTabPage.Text = "PERSONNEL";
+            this.personnelTabPage.UseVisualStyleBackColor = true;
             // 
             // personnelDataGridView
             // 
@@ -815,7 +744,7 @@
             this.assignStaffLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.assignStaffLabel.Location = new System.Drawing.Point(10, 384);
             this.assignStaffLabel.Name = "assignStaffLabel";
-            this.assignStaffLabel.Size = new System.Drawing.Size(175, 16);
+            this.assignStaffLabel.Size = new System.Drawing.Size(171, 16);
             this.assignStaffLabel.TabIndex = 1;
             this.assignStaffLabel.Text = "ADD STAFF TO THIS SITE";
             // 
@@ -846,7 +775,7 @@
             this.removeStaffLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.removeStaffLabel.Location = new System.Drawing.Point(640, 384);
             this.removeStaffLabel.Name = "removeStaffLabel";
-            this.removeStaffLabel.Size = new System.Drawing.Size(150, 16);
+            this.removeStaffLabel.Size = new System.Drawing.Size(154, 16);
             this.removeStaffLabel.TabIndex = 4;
             this.removeStaffLabel.Text = "SELECTED EMPLOYEE";
             // 
@@ -861,11 +790,99 @@
             this.removeStaffButton.UseVisualStyleBackColor = true;
             this.removeStaffButton.Click += new System.EventHandler(this.removeStaffButton_Click);
             // 
+            // actionCenterLabel
+            // 
+            this.actionCenterLabel.AutoSize = true;
+            this.actionCenterLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.actionCenterLabel.Location = new System.Drawing.Point(420, 10);
+            this.actionCenterLabel.Name = "actionCenterLabel";
+            this.actionCenterLabel.Size = new System.Drawing.Size(150, 20);
+            this.actionCenterLabel.TabIndex = 8;
+            this.actionCenterLabel.Text = "ACTION CENTER";
+            // 
+            // siteInformationLabel
+            // 
+            this.siteInformationLabel.AutoSize = true;
+            this.siteInformationLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.siteInformationLabel.Location = new System.Drawing.Point(10, 10);
+            this.siteInformationLabel.Name = "siteInformationLabel";
+            this.siteInformationLabel.Size = new System.Drawing.Size(176, 20);
+            this.siteInformationLabel.TabIndex = 6;
+            this.siteInformationLabel.Text = "SITE INFORMATION";
+            // 
+            // welcomeLabel
+            // 
+            this.welcomeLabel.AutoSize = true;
+            this.welcomeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.welcomeLabel.Location = new System.Drawing.Point(12, 40);
+            this.welcomeLabel.Name = "welcomeLabel";
+            this.welcomeLabel.Size = new System.Drawing.Size(191, 25);
+            this.welcomeLabel.TabIndex = 1;
+            this.welcomeLabel.Text = "WELCOME, USER";
+            // 
+            // titleLabel
+            // 
+            this.titleLabel.AutoSize = true;
+            this.titleLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.titleLabel.Location = new System.Drawing.Point(12, 9);
+            this.titleLabel.Name = "titleLabel";
+            this.titleLabel.Size = new System.Drawing.Size(782, 31);
+            this.titleLabel.TabIndex = 2;
+            this.titleLabel.Text = "STRATEGIC ARMS READINESS MANAGEMENT SYSTEM";
+            // 
+            // statusLabel
+            // 
+            this.statusLabel.AutoSize = true;
+            this.statusLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.statusLabel.Location = new System.Drawing.Point(12, 65);
+            this.statusLabel.Name = "statusLabel";
+            this.statusLabel.Size = new System.Drawing.Size(142, 20);
+            this.statusLabel.TabIndex = 3;
+            this.statusLabel.Text = "STATUS: STABLE";
+            // 
+            // logOutButton
+            // 
+            this.logOutButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.logOutButton.Location = new System.Drawing.Point(1122, 48);
+            this.logOutButton.Name = "logOutButton";
+            this.logOutButton.Size = new System.Drawing.Size(130, 30);
+            this.logOutButton.TabIndex = 4;
+            this.logOutButton.Text = "END SESSION";
+            this.logOutButton.UseVisualStyleBackColor = true;
+            this.logOutButton.Click += new System.EventHandler(this.logOutButton_Click);
+            // 
+            // profileButton
+            // 
+            this.profileButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.profileButton.Location = new System.Drawing.Point(1122, 12);
+            this.profileButton.Name = "profileButton";
+            this.profileButton.Size = new System.Drawing.Size(130, 30);
+            this.profileButton.TabIndex = 5;
+            this.profileButton.Text = "PROFILE";
+            this.profileButton.UseVisualStyleBackColor = true;
+            this.profileButton.Click += new System.EventHandler(this.profileButton_Click);
+            // 
+            // languageComboBox
+            // 
+            this.languageComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.languageComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.languageComboBox.FormattingEnabled = true;
+            this.languageComboBox.Items.AddRange(new object[] {
+            "English",
+            "Français",
+            "Español"});
+            this.languageComboBox.Location = new System.Drawing.Point(980, 49);
+            this.languageComboBox.Name = "languageComboBox";
+            this.languageComboBox.Size = new System.Drawing.Size(130, 28);
+            this.languageComboBox.TabIndex = 6;
+            this.languageComboBox.SelectionChangeCommitted += new System.EventHandler(this.languageComboBox_SelectionChangeCommitted);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1264, 681);
+            this.Controls.Add(this.languageComboBox);
             this.Controls.Add(this.logOutButton);
             this.Controls.Add(this.profileButton);
             this.Controls.Add(this.statusLabel);
@@ -888,17 +905,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.requestsDataGridView)).EndInit();
             this.operationsTabPage.ResumeLayout(false);
             this.operationsTabPage.PerformLayout();
-            this.actionCenterTabControl.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.transfersDataGridView)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.actionCenterTabControl.ResumeLayout(false);
             this.inventoryTabPage.ResumeLayout(false);
             this.inventoryTabPage.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.operationsAssetsDataGridView)).EndInit();
             this.personnelTabPage.ResumeLayout(false);
             this.personnelTabPage.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.transfersDataGridView)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.operationsAssetsDataGridView)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.personnelDataGridView)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -968,5 +984,6 @@
         private System.Windows.Forms.Button assignStaffButton;
         private System.Windows.Forms.Label removeStaffLabel;
         private System.Windows.Forms.Button removeStaffButton;
+        private System.Windows.Forms.ComboBox languageComboBox;
     }
 }

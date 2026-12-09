@@ -29,11 +29,82 @@ namespace Nuclear_Arsenal_Manager_program
         {
             InitializeComponent();
             NewRecord = newRecord;
+
+            string current = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+            languageComboBox.SelectedIndex = current == "fr" ? 1 : current == "es" ? 2 : 0;
+
+            DataGridView[] grids = { sitesDataGridView, inventoryDataGridView, requestsDataGridView, reportsDataGridView,
+                                     transfersDataGridView, operationsAssetsDataGridView, personnelDataGridView };
+            foreach (DataGridView grid in grids)
+            {
+                grid.DataBindingComplete += TranslateHeaders;
+                grid.CellFormatting += TranslateCell;
+            }
+        }
+
+        private readonly string[] inventoryStatuses = { AllStatuses, "Active", "In Storage", "In Transit", "Under Maintenance", "Decommissioned" };
+        private readonly string[] newStatuses = { "Active", "In Storage", "Under Maintenance", "Decommissioned" };
+
+        private void languageComboBox_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            string[] codes = { "en", "fr", "es" };
+            System.Threading.Thread.CurrentThread.CurrentUICulture =
+                new System.Globalization.CultureInfo(codes[languageComboBox.SelectedIndex]);
+
+            TranslateForm();
+            LoadSites();
+            LoadCommunications();
+            LoadOperations();
+
+            foreach (Profile profile in Application.OpenForms.OfType<Profile>())
+            {
+                profile.ChangeLanguage();
+            }
+        }
+
+        private void TranslateForm()
+        {
+            Translations.Apply(this);
+            welcomeLabel.Text = Translations.Get("WELCOME, {0}", NewRecord.FullName.ToUpper());
+
+            FillStatuses(inventoryStatusComboBox, inventoryStatuses);
+            FillStatuses(newStatusComboBox, newStatuses);
+        }
+
+        private void FillStatuses(ComboBox comboBox, string[] statuses)
+        {
+            int index = Math.Max(comboBox.SelectedIndex, 0);
+
+            comboBox.Items.Clear();
+            foreach (string status in statuses)
+            {
+                comboBox.Items.Add(Translations.Get(status));
+            }
+
+            comboBox.SelectedIndex = index;
+        }
+
+        private void TranslateHeaders(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            foreach (DataGridViewColumn column in ((DataGridView)sender).Columns)
+            {
+                column.HeaderText = Translations.Get(column.Name);
+            }
+        }
+        private void TranslateCell(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            string column = ((DataGridView)sender).Columns[e.ColumnIndex].Name;
+
+            if (e.Value is string && (column == "Status" || column == "Position" || column == "Category" || column == "Open Transfer"))
+            {
+                e.Value = Translations.Get(e.Value.ToString());
+                e.FormattingApplied = true;
+            }
         }
 
         private void Dashboard_Load(object sender, EventArgs e)
         {
-            welcomeLabel.Text = "WELCOME, " + NewRecord.FullName.ToUpper();
+            TranslateForm();
 
             bool canSendRequests = NewRecord.Clearance != Administrator;
             newRequestLabel.Visible = canSendRequests;
@@ -44,8 +115,6 @@ namespace Nuclear_Arsenal_Manager_program
             reviewLabel.Visible = canReview;
             approveButton.Visible = canReview;
             rejectButton.Visible = canReview;
-
-            inventoryStatusComboBox.SelectedIndex = 0;
 
             LoadSites();
             LoadCommunications();
@@ -79,7 +148,7 @@ namespace Nuclear_Arsenal_Manager_program
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database Error: " + ex.Message);
+                MessageBox.Show(Translations.Get("Database Error: ") + ex.Message);
             }
 
             return table;
@@ -167,9 +236,9 @@ namespace Nuclear_Arsenal_Manager_program
         {
             if (sitesDataGridView.CurrentRow == null)
             {
-                inventoryLabel.Text = "INVENTORY";
+                inventoryLabel.Text = Translations.Get("INVENTORY");
                 inventoryDataGridView.DataSource = null;
-                inventorySummaryLabel.Text = "NO SITE ASSIGNED";
+                inventorySummaryLabel.Text = Translations.Get("NO SITE ASSIGNED");
                 return;
             }
 
@@ -178,10 +247,10 @@ namespace Nuclear_Arsenal_Manager_program
             string siteName = siteRow.Cells["Site"].Value.ToString();
             string capacity = siteRow.Cells["Capacity"].Value.ToString();
 
-            inventoryLabel.Text = "INVENTORY: " + siteName.ToUpper();
+            inventoryLabel.Text = Translations.Get("INVENTORY: {0}", siteName.ToUpper());
 
-            string status = inventoryStatusComboBox.Text;
-            object statusFilter = (status == "" || status == AllStatuses) ? (object)DBNull.Value : status;
+            int statusIndex = inventoryStatusComboBox.SelectedIndex;
+            object statusFilter = statusIndex <= 0 ? (object)DBNull.Value : inventoryStatuses[statusIndex];
 
             string query = @"SELECT SerialNumber AS [Serial Number], AssetName AS [Name], Category, Status
                              FROM ASSETS
@@ -197,9 +266,10 @@ namespace Nuclear_Arsenal_Manager_program
 
             var countsByStatus = assets.AsEnumerable()
                 .GroupBy(row => row["Status"].ToString())
-                .Select(group => group.Key.ToUpper() + ": " + group.Count());
+                .Select(group => Translations.Get(group.Key).ToUpper() + ": " + group.Count());
 
-            string summary = assets.Rows.Count + (assets.Rows.Count == 1 ? " ASSET" : " ASSETS") + "  |  CAPACITY " + capacity;
+            string summary = Translations.Get(assets.Rows.Count == 1 ? "{0} ASSET" : "{0} ASSETS", assets.Rows.Count)
+                + "  |  " + Translations.Get("CAPACITY {0}", capacity);
 
             if (assets.Rows.Count > 0)
             {
@@ -277,14 +347,14 @@ namespace Nuclear_Arsenal_Manager_program
 
             if (requestText.Length < 10)
             {
-                MessageBox.Show("Please describe your request in at least 10 characters.", "New Request",
+                MessageBox.Show(Translations.Get("Please describe your request in at least 10 characters."), Translations.Get("New Request"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (requestText.Length > 1000)
             {
-                MessageBox.Show("Requests can be at most 1000 characters.", "New Request",
+                MessageBox.Show(Translations.Get("Requests can be at most 1000 characters."), Translations.Get("New Request"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -315,14 +385,14 @@ namespace Nuclear_Arsenal_Manager_program
                 }
 
                 newRequestTextBox.Clear();
-                string sentTo = NewRecord.Clearance == SiteDirector ? "the administrator" : "your site director";
-                MessageBox.Show("Your request was sent to " + sentTo + ".", "New Request", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                string sentMessage = NewRecord.Clearance == SiteDirector ? "Your request was sent to the administrator." : "Your request was sent to your site director.";
+                MessageBox.Show(Translations.Get(sentMessage), Translations.Get("New Request"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 LoadCommunications();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database Error: " + ex.Message);
+                MessageBox.Show(Translations.Get("Database Error: ") + ex.Message);
             }
         }
 
@@ -394,7 +464,7 @@ namespace Nuclear_Arsenal_Manager_program
             int requestId = Convert.ToInt32(requestsDataGridView.SelectedRows[0].Cells["ID"].Value);
 
             DialogResult answer = MessageBox.Show(
-                (newStatus == "Approved" ? "Approve" : "Reject") + " request #" + requestId + "?", "Review Request", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                Translations.Get(newStatus == "Approved" ? "Approve request #{0}?" : "Reject request #{0}?", requestId), Translations.Get("Review Request"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (answer != DialogResult.Yes)
             {
@@ -424,7 +494,7 @@ namespace Nuclear_Arsenal_Manager_program
                         if (rowsChanged == 0)
                         {
                             transaction.Rollback();
-                            MessageBox.Show("This request was already reviewed.", "Review Request",
+                            MessageBox.Show(Translations.Get("This request was already reviewed."), Translations.Get("Review Request"),
                                             MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                         else
@@ -439,7 +509,7 @@ namespace Nuclear_Arsenal_Manager_program
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database Error: " + ex.Message);
+                MessageBox.Show(Translations.Get("Database Error: ") + ex.Message);
             }
         }
 
@@ -536,7 +606,7 @@ namespace Nuclear_Arsenal_Manager_program
 
             if (!siteId.HasValue)
             {
-                siteRegionLabel.Text = "NO SITE ASSIGNED";
+                siteRegionLabel.Text = Translations.Get("NO SITE ASSIGNED");
                 siteSecurityLabel.Text = "";
                 siteCapacityLabel.Text = "";
                 siteIncomingLabel.Text = "";
@@ -580,12 +650,12 @@ namespace Nuclear_Arsenal_Manager_program
             string directorNames = string.Join(", ", directors.AsEnumerable().Select(director => director["FullName"].ToString()));
 
             DataRow row = site.Rows[0];
-            siteRegionLabel.Text = "REGION: " + row["Region"];
-            siteSecurityLabel.Text = "SECURITY LEVEL: " + row["SecurityLevel"];
-            siteCapacityLabel.Text = "CAPACITY: " + row["AssetCount"] + " / " + row["Capacity"] + " USED";
-            siteIncomingLabel.Text = "INCOMING ASSETS: " + row["IncomingCount"];
-            siteDirectorLabel.Text = "DIRECTOR: " + (directorNames == "" ? "NONE" : directorNames);
-            sitePersonnelLabel.Text = "PERSONNEL: " + row["StaffCount"];
+            siteRegionLabel.Text = Translations.Get("REGION: {0}", row["Region"]);
+            siteSecurityLabel.Text = Translations.Get("SECURITY LEVEL: {0}", row["SecurityLevel"]);
+            siteCapacityLabel.Text = Translations.Get("CAPACITY: {0} / {1} USED", row["AssetCount"], row["Capacity"]);
+            siteIncomingLabel.Text = Translations.Get("INCOMING ASSETS: {0}", row["IncomingCount"]);
+            siteDirectorLabel.Text = Translations.Get("DIRECTOR: {0}", directorNames == "" ? Translations.Get("NONE") : directorNames);
+            sitePersonnelLabel.Text = Translations.Get("PERSONNEL: {0}", row["StaffCount"]);
         }
 
         private void LoadTransfers(int siteId)
@@ -654,7 +724,7 @@ namespace Nuclear_Arsenal_Manager_program
             available.Columns.Add("Display", typeof(string));
             foreach (DataRow row in available.Rows)
             {
-                string currentSite = row["SiteName"] == DBNull.Value ? "No site" : row["SiteName"].ToString();
+                string currentSite = row["SiteName"] == DBNull.Value ? Translations.Get("No site") : row["SiteName"].ToString();
                 row["Display"] = row["FullName"] + " (" + row["UserID"] + ", " + currentSite + ")";
             }
 
@@ -703,7 +773,7 @@ namespace Nuclear_Arsenal_Manager_program
 
         private bool Confirm(string question, string title)
         {
-            return MessageBox.Show(question, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+            return MessageBox.Show(question, Translations.Get(title), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         }
 
         // Runs the queries and the audit log entry in one transaction.
@@ -747,14 +817,14 @@ namespace Nuclear_Arsenal_Manager_program
                         else
                         {
                             transaction.Rollback();
-                            MessageBox.Show(failureMessage, "Operations", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show(Translations.Get(failureMessage), Translations.Get("Operations"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database Error: " + ex.Message);
+                MessageBox.Show(Translations.Get("Database Error: ") + ex.Message);
             }
 
             // The other tabs show the same data
@@ -773,15 +843,15 @@ namespace Nuclear_Arsenal_Manager_program
 
             string serialNumber = asset.Cells["Serial Number"].Value.ToString();
             string oldStatus = asset.Cells["Status"].Value.ToString();
-            string newStatus = newStatusComboBox.Text;
+            string newStatus = newStatuses[newStatusComboBox.SelectedIndex];
 
             if (oldStatus == newStatus)
             {
-                MessageBox.Show(serialNumber + " already has this status.", "Change Status", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Translations.Get("{0} already has this status.", serialNumber), Translations.Get("Change Status"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            if (!Confirm("Change " + serialNumber + " from " + oldStatus + " to " + newStatus + "?", "Change Status"))
+            if (!Confirm(Translations.Get("Change {0} from {1} to {2}?", serialNumber, Translations.Get(oldStatus), Translations.Get(newStatus)), "Change Status"))
             {
                 return;
             }
@@ -811,7 +881,7 @@ namespace Nuclear_Arsenal_Manager_program
             string serialNumber = asset.Cells["Serial Number"].Value.ToString();
             string destination = destinationComboBox.Text;
 
-            if (!Confirm("Request the transfer of " + serialNumber + " to " + destination + "?", "Request Transfer"))
+            if (!Confirm(Translations.Get("Request the transfer of {0} to {1}?", serialNumber, destination), "Request Transfer"))
             {
                 return;
             }
@@ -834,7 +904,7 @@ namespace Nuclear_Arsenal_Manager_program
         private void approveTransferButton_Click(object sender, EventArgs e)
         {
             DataGridViewRow transfer = SelectedRow(transfersDataGridView);
-            if (transfer == null || !Confirm("Approve transfer #" + transfer.Cells["ID"].Value + "?", "Review Transfer"))
+            if (transfer == null || !Confirm(Translations.Get("Approve transfer #{0}?", transfer.Cells["ID"].Value), "Review Transfer"))
             {
                 return;
             }
@@ -856,7 +926,7 @@ namespace Nuclear_Arsenal_Manager_program
         private void rejectTransferButton_Click(object sender, EventArgs e)
         {
             DataGridViewRow transfer = SelectedRow(transfersDataGridView);
-            if (transfer == null || !Confirm("Reject transfer #" + transfer.Cells["ID"].Value + "?", "Review Transfer"))
+            if (transfer == null || !Confirm(Translations.Get("Reject transfer #{0}?", transfer.Cells["ID"].Value), "Review Transfer"))
             {
                 return;
             }
@@ -872,7 +942,7 @@ namespace Nuclear_Arsenal_Manager_program
         private void completeTransferButton_Click(object sender, EventArgs e)
         {
             DataGridViewRow transfer = SelectedRow(transfersDataGridView);
-            if (transfer == null || !Confirm("Confirm that " + transfer.Cells["Asset"].Value + " arrived at " + transfer.Cells["To"].Value + "?", "Confirm Arrival"))
+            if (transfer == null || !Confirm(Translations.Get("Confirm that {0} arrived at {1}?", transfer.Cells["Asset"].Value, transfer.Cells["To"].Value), "Confirm Arrival"))
             {
                 return;
             }
@@ -909,7 +979,7 @@ namespace Nuclear_Arsenal_Manager_program
             DataRowView employee = (DataRowView)assignStaffComboBox.SelectedItem;
             string siteName = operationsSiteComboBox.Text;
 
-            if (!Confirm("Assign " + employee["FullName"] + " to " + siteName + "?", "Assign Staff"))
+            if (!Confirm(Translations.Get("Assign {0} to {1}?", employee["FullName"], siteName), "Assign Staff"))
             {
                 return;
             }
@@ -930,7 +1000,7 @@ namespace Nuclear_Arsenal_Manager_program
             DataGridViewRow employee = SelectedRow(personnelDataGridView);
             string siteName = operationsSiteComboBox.Text;
 
-            if (employee == null || !Confirm("Remove " + employee.Cells["Full Name"].Value + " from " + siteName + "? Their account is kept.", "Remove Staff"))
+            if (employee == null || !Confirm(Translations.Get("Remove {0} from {1}? Their account is kept.", employee.Cells["Full Name"].Value, siteName), "Remove Staff"))
             {
                 return;
             }
